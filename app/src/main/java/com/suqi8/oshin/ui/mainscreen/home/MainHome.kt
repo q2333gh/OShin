@@ -10,7 +10,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -32,8 +31,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -42,7 +39,6 @@ import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -59,7 +55,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -68,16 +63,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavController
-import coil3.compose.AsyncImage
 import com.highcapable.yukihookapi.YukiHookAPI
 import com.suqi8.oshin.R
-import com.suqi8.oshin.ui.mainscreen.CarouselContent
 import com.suqi8.oshin.ui.mainscreen.DeviceInfo
 import com.suqi8.oshin.ui.mainscreen.FridaStatus
 import com.suqi8.oshin.ui.mainscreen.HighlightFeature
@@ -85,11 +74,6 @@ import com.suqi8.oshin.ui.mainscreen.HomeViewModel
 import com.suqi8.oshin.ui.mainscreen.ModuleStatus
 import com.suqi8.oshin.ui.mainscreen.RootStatus
 import com.suqi8.oshin.ui.mainscreen.Status
-import com.suqi8.oshin.ui.mainscreen.lspVersion
-import com.umeng.union.UMNativeAD
-import com.umeng.union.widget.UMNativeLayout
-import com.umeng.union.widget.UMVideoView
-import kotlinx.coroutines.delay
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.ScrollBehavior
 import top.yukonga.miuix.kmp.basic.Text
@@ -128,14 +112,7 @@ fun MainHome(
             item {
                 Spacer(modifier = Modifier.height(16.dp))
             }
-            // 轮播图
-            item {
-                uiState.combinedCarouselItems.let {
-                    FeaturedCollectionsSection(items = it)
-                }
-            }
-
-            // 状态面板
+            // 状态面板（hardened: no remote carousel / ads）
             item {
                 ModernDashboardSection(
                     moduleStatus = uiState.moduleStatus,
@@ -144,9 +121,15 @@ fun MainHome(
                 )
             }
 
-            // 设备信息
+            // 设备信息（battery sysfs opt-in）
             item {
-                uiState.deviceInfo?.let { DeviceInfoSection(info = it) }
+                uiState.deviceInfo?.let {
+                    DeviceInfoSection(
+                        info = it,
+                        isBatteryLoading = uiState.isBatteryLoading,
+                        onLoadBattery = { viewModel.loadBatteryDetails() }
+                    )
+                }
             }
 
             // 官方频道
@@ -201,324 +184,6 @@ fun ModernSectionTitle(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-fun FeaturedCollectionsSection(items: List<CarouselContent>) {
-    // 如果列表为空，直接不显示这个区域，避免不必要的计算
-    if (items.isEmpty()) return
-
-    val pagerState = rememberPagerState { items.size }
-    val uriHandler = LocalUriHandler.current
-
-    // 自动轮播效果
-    LaunchedEffect(pagerState.pageCount) {
-        while (true) {
-            delay(5000) // 每5秒切换一次
-            // 确保页面数量大于1才轮播
-            if (pagerState.pageCount > 1) {
-                val nextPage = (pagerState.currentPage + 1) % pagerState.pageCount
-                pagerState.animateScrollToPage(nextPage, animationSpec = tween(durationMillis = 800))
-            }
-        }
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .animateContentSize()
-    ) {
-        ModernSectionTitle(
-            title = stringResource(id = R.string.section_title_featured),
-            subtitle = stringResource(id = R.string.section_subtitle_featured)
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        HorizontalPager(
-            state = pagerState,
-            modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 20.dp),
-            pageSpacing = 16.dp
-        ) { page ->
-            // 计算页面偏移量以实现缩放和透明度动画
-            val pageOffset = (pagerState.currentPage - page) + pagerState.currentPageOffsetFraction
-            val scale = lerp(1f, 0.88f, abs(pageOffset).coerceAtMost(1f))
-            val alpha = lerp(1f, 0.6f, abs(pageOffset).coerceAtMost(1f))
-
-            // 根据内容类型动态渲染UI
-            when (val content = items[page]) {
-                is CarouselContent.Ad -> {
-                    // 渲染广告卡片
-                    UmengNativeBannerAd(
-                        modifier = Modifier
-                            .graphicsLayer {
-                                scaleX = scale
-                                scaleY = scale
-                                this.alpha = alpha
-                            }
-                            .fillMaxWidth()
-                            .aspectRatio(16f / 9f)
-                            .clip(RoundedCornerShape(24.dp)),
-                        nativeAd = content.ad
-                    )
-                }
-                is CarouselContent.Promo -> {
-                    // 渲染原始的推广卡片
-                    val item = content.item
-                    Box(
-                        modifier = Modifier
-                            .graphicsLayer {
-                                scaleX = scale
-                                scaleY = scale
-                                this.alpha = alpha
-                            }
-                            .fillMaxWidth()
-                            .aspectRatio(16f / 9f)
-                            .clip(RoundedCornerShape(24.dp))
-                            .background(
-                                Brush.linearGradient(
-                                    colors = listOf(
-                                        Color(0xFF6366F1),
-                                        Color(0xFF8B5CF6),
-                                        Color(0xFFEC4899)
-                                    )
-                                )
-                            )
-                            .clickable(enabled = item.actionUrl != null) {
-                                item.actionUrl?.let { url ->
-                                    try {
-                                        uriHandler.openUri(url)
-                                    } catch (e: Exception) {
-                                        // 处理打开链接失败的情况
-                                    }
-                                }
-                            }
-                    ) {
-                        if (item.imageUrl != null) {
-                            AsyncImage(
-                                model = item.imageUrl,
-                                contentDescription = item.title,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize()
-                            )
-                        }
-
-                        if (item.title != null || item.description != null) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(
-                                        Brush.verticalGradient(
-                                            colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f))
-                                        )
-                                    )
-                            )
-                            Column(
-                                modifier = Modifier
-                                    .align(Alignment.BottomStart)
-                                    .padding(20.dp)
-                            ) {
-                                item.title?.let {
-                                    Text(
-                                        text = it,
-                                        color = Color.White,
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 20.sp,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                                item.description?.let {
-                                    Text(
-                                        text = it,
-                                        color = Color.White.copy(alpha = 0.9f),
-                                        fontSize = 14.sp,
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.padding(top = 4.dp)
-                                    )
-                                }
-                            }
-                        }
-
-                        if (item.actionUrl != null) {
-                            Box(
-                                modifier = Modifier
-                                    .align(Alignment.TopEnd)
-                                    .padding(16.dp)
-                                    .size(32.dp)
-                                    .clip(CircleShape)
-                                    .background(Brush.radialGradient(colors = listOf(Color.White.copy(alpha = 0.9f), Color.White.copy(alpha = 0.7f))))
-                                    .border(width = 1.5.dp, color = Color.White.copy(alpha = 0.5f), shape = CircleShape),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.ChevronRight,
-                                    contentDescription = "可点击",
-                                    tint = MiuixTheme.colorScheme.primary,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        Spacer(Modifier.height(16.dp))
-
-        // 页面指示器
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            repeat(pagerState.pageCount) { iteration ->
-                val isSelected = pagerState.currentPage == iteration
-                val width by animateFloatAsState(targetValue = if (isSelected) 24f else 8f, animationSpec = tween(300), label = "IndicatorWidth")
-                val color = if (isSelected) MiuixTheme.colorScheme.primary else MiuixTheme.colorScheme.onBackground.copy(alpha = 0.3f)
-
-                Box(
-                    modifier = Modifier
-                        .padding(horizontal = 4.dp)
-                        .size(width.dp, 8.dp)
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(color)
-                )
-            }
-        }
-    }
-}
-
-/**
- * 用于展示友盟原生Banner广告（包括视频）的 Composable。
- * 包含了生命周期管理，以正确处理视频播放。
- *
- * @param modifier Modifier for this composable.
- * @param nativeAd 从友盟SDK获取的广告对象。
- */
-@Composable
-fun UmengNativeBannerAd(
-    modifier: Modifier = Modifier,
-    nativeAd: UMNativeAD
-) {
-    val lifecycleOwner = LocalLifecycleOwner.current
-    DisposableEffect(lifecycleOwner, nativeAd) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (!nativeAd.isVideo) return@LifecycleEventObserver
-            when (event) {
-                Lifecycle.Event.ON_RESUME -> nativeAd.videoPlayer?.start()
-                Lifecycle.Event.ON_PAUSE -> nativeAd.videoPlayer?.pause()
-                else -> {}
-            }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose {
-            lifecycleOwner.lifecycle.removeObserver(observer)
-            nativeAd.destroy()
-        }
-    }
-
-    val context = LocalContext.current
-    val eventBinderLayout = remember { UMNativeLayout(context) }
-
-    Box(modifier = modifier) {
-
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(
-                            Color(0xFF6366F1),
-                            Color(0xFF8B5CF6),
-                            Color(0xFFEC4899)
-                        )
-                    )
-                )
-        )
-
-        if (nativeAd.isVideo) {
-            AndroidView(
-                factory = { ctx -> UMVideoView(ctx) },
-                modifier = Modifier.fillMaxSize(),
-                update = { videoView ->
-                    nativeAd.bindVideoView(videoView)
-                    nativeAd.setVideoAutoplay(true)
-                }
-            )
-        } else {
-            AsyncImage(
-                model = nativeAd.imageUrl,
-                contentDescription = nativeAd.title,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-        }
-
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f))
-                    )
-                )
-        )
-
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(20.dp)
-        ) {
-            Text(
-                text = nativeAd.title ?: "",
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-                fontSize = 20.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = nativeAd.content ?: "",
-                color = Color.White.copy(alpha = 0.9f),
-                fontSize = 14.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 4.dp)
-            )
-        }
-
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(16.dp)
-                .size(32.dp)
-                .clip(CircleShape)
-                .background(Brush.radialGradient(colors = listOf(Color.White.copy(alpha = 0.9f), Color.White.copy(alpha = 0.7f))))
-                .border(width = 1.5.dp, color = Color.White.copy(alpha = 0.5f), shape = CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Default.ChevronRight,
-                contentDescription = "广告详情",
-                tint = MiuixTheme.colorScheme.primary,
-                modifier = Modifier.size(16.dp)
-            )
-        }
-
-        AndroidView(
-            factory = { eventBinderLayout },
-            modifier = Modifier.fillMaxSize(),
-            update = { umNativeLayout ->
-                nativeAd.bindView(umNativeLayout.context, umNativeLayout, listOf(umNativeLayout))
-            }
-        )
-    }
-}
-
 @Composable
 fun ModernDashboardSection(
     moduleStatus: ModuleStatus,
@@ -546,7 +211,7 @@ fun ModernDashboardSection(
                 status = moduleStatus.status,
                 icon = Icons.Default.VerifiedUser,
                 title = stringResource(id = R.string.module_status),
-                message = if (moduleStatus.status == Status.ERROR) moduleStatus.message else stringResource(R.string.status_module_success_details, lspVersion.value, YukiHookAPI.Status.Executor.apiLevel),
+                message = if (moduleStatus.status == Status.ERROR) moduleStatus.message else stringResource(R.string.status_module_success_details, YukiHookAPI.Status.Executor.name.ifBlank { "LSPosed" }, YukiHookAPI.Status.Executor.apiLevel),
                 gradientColors = listOf(Color(0xFF6366F1), Color(0xFF8B5CF6))
             )
 
@@ -1009,7 +674,11 @@ fun HighlightFeatureCard(
 
 // 设备信息 - 混合风格设计
 @Composable
-fun DeviceInfoSection(info: DeviceInfo) {
+fun DeviceInfoSection(
+    info: DeviceInfo,
+    isBatteryLoading: Boolean = false,
+    onLoadBattery: () -> Unit = {}
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -1020,8 +689,36 @@ fun DeviceInfoSection(info: DeviceInfo) {
 
         Spacer(Modifier.height(16.dp))
 
-        // 电池状态卡片 - 渐变背景
-        Box(
+        if (!info.batteryDetailsLoaded) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(MiuixTheme.colorScheme.surface)
+                    .border(
+                        width = 1.dp,
+                        color = MiuixTheme.colorScheme.onBackground.copy(alpha = 0.08f),
+                        shape = RoundedCornerShape(16.dp)
+                    )
+                    .clickable(enabled = !isBatteryLoading, onClick = onLoadBattery)
+                    .padding(16.dp)
+            ) {
+                Text(
+                    text = if (isBatteryLoading)
+                        stringResource(R.string.loading)
+                    else
+                        stringResource(R.string.load_battery_details_opt_in),
+                    color = MiuixTheme.colorScheme.primary,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp
+                )
+            }
+            Spacer(Modifier.height(16.dp))
+        }
+
+        // 电池状态卡片 - 渐变背景（仅在用户主动加载后展示真实数据）
+        if (info.batteryDetailsLoaded) Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp)
