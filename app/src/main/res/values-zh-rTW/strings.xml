@@ -110,6 +110,7 @@
     <string name="desktop_icon_and_text_size_multiplier">桌面圖示與文字大小倍數</string>
     <string name="icon_size_limit_note">大於一倍時圖示會被限制在一倍，暫時不會解決</string>
     <string name="nvid_CN">CN 中國 China 🇨🇳</string>
+    <string name="nvid_TW">TW Taiwan, China 🇨🇳</string>
     <string name="nvid_RU">RU 俄羅斯 Russia 🇷🇺</string>
     <string name="nvid_GDPR_EU">GDPR 歐盟 EU 🇪🇺</string>
     <string name="nvid_GDPR_Europe">GDPR 歐洲 Europe 🇪🇺</string>

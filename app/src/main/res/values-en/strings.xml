@@ -110,6 +110,7 @@
     <string name="desktop_icon_and_text_size_multiplier">Desktop Icon &amp; Text Size Multiplier</string>
     <string name="icon_size_limit_note">When larger than 1x, the icon size will be limited to 1x. This will not be fixed for now.</string>
     <string name="nvid_CN">CN China 🇨🇳</string>
+    <string name="nvid_TW">TW Taiwan, China 🇨🇳</string>
     <string name="nvid_RU">RU Russia 🇷🇺</string>
     <string name="nvid_GDPR_EU">GDPR EU 🇪🇺</string>
     <string name="nvid_GDPR_Europe">GDPR Europe 🇪🇺</string>

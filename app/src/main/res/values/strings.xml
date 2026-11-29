@@ -110,6 +110,7 @@
     <string name="desktop_icon_and_text_size_multiplier">桌面图标与文字大小倍数</string>
     <string name="icon_size_limit_note">大于一倍时图标会被限制在一倍，暂时不会解决</string>
     <string name="nvid_CN">CN 中国 China 🇨🇳</string>
+    <string name="nvid_TW">TW 中国台湾 Taiwan, China 🇨🇳</string>
     <string name="nvid_RU">RU 俄罗斯 Russia 🇷🇺</string>
     <string name="nvid_GDPR_EU">GDPR 欧盟 EU 🇪🇺</string>
     <string name="nvid_GDPR_Europe">GDPR 欧洲 Europe 🇪🇺</string>
@@ -556,4 +557,5 @@
     <string name="auto_focus_to_next_page">禁止自动滚动到下一APP</string>
     <string name="auto_close_folder">自动关闭桌面文件夹</string>
     <string name="auto_close_folder_summary">从桌面文件夹打开应用返回时自动关闭文件夹</string>
+    <string name="ignore_audio_focus">忽略音频焦点</string>
 </resources>

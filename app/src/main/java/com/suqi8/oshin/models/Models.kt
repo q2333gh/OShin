@@ -75,7 +75,7 @@ sealed interface ScreenItem {
     val condition: Condition?
 }
 
-interface TitledScreenItem : ScreenItem {
+sealed interface TitledScreenItem : ScreenItem {
     val title: Title
     val summary: Int?
     val key: String
