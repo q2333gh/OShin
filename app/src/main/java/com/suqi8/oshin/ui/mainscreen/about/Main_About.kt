@@ -389,7 +389,7 @@ private fun ThanksCard(
         .fillMaxWidth()
         .padding(horizontal = 12.dp)
         .padding(bottom = 6.dp)) {
-        item(
+        ContributorRow(
             name = "酸奶",
             coolapk = "Stracha酸奶菌",
             github = "suqi8",

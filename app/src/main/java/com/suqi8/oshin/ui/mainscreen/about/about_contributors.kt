@@ -78,31 +78,31 @@ fun about_contributors(
                         .padding(horizontal = 12.dp)
                         .padding(bottom = 6.dp)
                 ) {
-                    item(name = "YuKong_A", github = "YuKongA")
+                    ContributorRow(name = "YuKong_A", github = "YuKongA")
                     addline()
-                    item(name = "天伞桜", coolapk = "天伞桜")
+                    ContributorRow(name = "天伞桜", coolapk = "天伞桜")
                     addline()
-                    item(name = "shadow3", github = "shadow3aaa")
+                    ContributorRow(name = "shadow3", github = "shadow3aaa")
                     addline()
-                    item(name = "凌逸", coolapk = "网恋秀牛被骗")
+                    ContributorRow(name = "凌逸", coolapk = "网恋秀牛被骗")
                     addline()
-                    item(name = "psychosispy", github = "psychosispy")
+                    ContributorRow(name = "psychosispy", github = "psychosispy")
                     addline()
-                    item(name = "咚踏取", coolapk = "咚踏取")
+                    ContributorRow(name = "咚踏取", coolapk = "咚踏取")
                     addline()
-                    item(name = "Mikusignal", coolapk = "Mikusignal")
+                    ContributorRow(name = "Mikusignal", coolapk = "Mikusignal")
                     addline()
-                    item(name = "hamjin", github = "hamjin")
+                    ContributorRow(name = "hamjin", github = "hamjin")
                     addline()
-                    item(name = "kmiit", github = "kmiit")
+                    ContributorRow(name = "kmiit", github = "kmiit")
                     addline()
-                    item(name = "Андрей", github = "fatal1101")
+                    ContributorRow(name = "Андрей", github = "fatal1101")
                     addline()
-                    item(name = "Jeong Seongpil", github = "jjhitel")
+                    ContributorRow(name = "Jeong Seongpil", github = "jjhitel")
                     addline()
-                    item(name = "Pencil", coolapk = "已跑路_勿扰")
+                    ContributorRow(name = "Pencil", coolapk = "已跑路_勿扰")
                     addline()
-                    item(name = "Liberation", github = "Liberations")
+                    ContributorRow(name = "Liberation", github = "Liberations")
                 }
             }
         }
@@ -114,7 +114,7 @@ fun about_contributors(
  * No CoolApk / GitHub / QQ deep-links, no remote avatars.
  */
 @Composable
-internal fun item(
+internal fun ContributorRow(
     name: String,
     coolapk: String? = null,
     github: String? = null,
