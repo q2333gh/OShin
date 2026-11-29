@@ -3,14 +3,12 @@ package com.suqi8.oshin.ui.mainscreen.home
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -29,8 +27,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -39,7 +35,6 @@ import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,13 +44,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -69,7 +59,6 @@ import com.highcapable.yukihookapi.YukiHookAPI
 import com.suqi8.oshin.R
 import com.suqi8.oshin.ui.mainscreen.DeviceInfo
 import com.suqi8.oshin.ui.mainscreen.FridaStatus
-import com.suqi8.oshin.ui.mainscreen.HighlightFeature
 import com.suqi8.oshin.ui.mainscreen.HomeViewModel
 import com.suqi8.oshin.ui.mainscreen.ModuleStatus
 import com.suqi8.oshin.ui.mainscreen.RootStatus
@@ -80,7 +69,6 @@ import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 import top.yukonga.miuix.kmp.utils.scrollEndHaptic
-import kotlin.math.abs
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -131,27 +119,7 @@ fun MainHome(
                     )
                 }
             }
-
-            // 官方频道
-            item {
-                OfficialChannelCard(
-                    navController = navController,
-                    sharedTransitionScope = sharedTransitionScope,
-                    animatedVisibilityScope = animatedVisibilityScope
-                )
-            }
-
-            // 今日亮点（推荐功能）
-            if (uiState.randomFeatures.isNotEmpty()) {
-                item {
-                    TodayHighlightsSection(
-                        features = uiState.randomFeatures,
-                        navController = navController,
-                        sharedTransitionScope = sharedTransitionScope,
-                        animatedVisibilityScope = animatedVisibilityScope
-                    )
-                }
-            }
+            // Hardened: Official channel + 今日亮点 / feature carousel removed
         }
     }
 }
@@ -312,367 +280,6 @@ fun ModernStatusIndicator(status: Status, color: Color) {
     )
 }
 
-// 今日亮点 - 展示推荐功能 (苹果风格)
-@OptIn(ExperimentalSharedTransitionApi::class)
-@Composable
-fun TodayHighlightsSection(
-    features: List<HighlightFeature>,
-    navController: NavController,
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
-) {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        ModernSectionTitle(
-            title = stringResource(id = R.string.section_title_highlights),
-            subtitle = stringResource(id = R.string.section_subtitle_highlights)
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        LazyRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            contentPadding = PaddingValues(vertical = 4.dp)
-        ) {
-            items(features) { feature ->
-                with(sharedTransitionScope) {
-                    AppleStyleFeatureCard(
-                        feature = feature,
-                        onClick = {
-                            navController.navigate("${feature.searchableItem.route}?highlightKey=${feature.searchableItem.key}")
-                        },
-                        sharedTransitionScope = this,
-                        animatedVisibilityScope = animatedVisibilityScope
-                    )
-                }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalSharedTransitionApi::class)
-@Composable
-fun ModernFeatureCard(
-    feature: HighlightFeature,
-    onClick: () -> Unit,
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
-) {
-
-    val route = feature.formattedRoute
-    val searchableItem = feature.searchableItem
-
-    val themeColor = remember(searchableItem.key) {
-        val colors = listOf(
-            Color(0xFF6366F1), // 靛蓝
-            Color(0xFFEC4899), // 粉红
-            Color(0xFF10B981), // 绿色
-            Color(0xFFF59E0B), // 橙色
-            Color(0xFF8B5CF6), // 紫色
-            Color(0xFF14B8A6), // 青色
-        )
-        colors[abs(searchableItem.key.hashCode()) % colors.size]
-    }
-    
-    with(sharedTransitionScope) {
-        Box(
-            modifier = Modifier
-                .width(180.dp)
-                .height(160.dp)
-                .sharedBounds(
-                    sharedContentState = rememberSharedContentState(key = searchableItem.key),
-                    animatedVisibilityScope = animatedVisibilityScope
-                )
-                .clip(RoundedCornerShape(16.dp))
-                .background(MiuixTheme.colorScheme.surface)
-                .border(
-                    width = 1.dp,
-                    color = themeColor.copy(alpha = 0.3f),
-                    shape = RoundedCornerShape(16.dp)
-                )
-                .clickable(onClick = onClick)
-                .padding(16.dp)
-        ) {
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    // 标题和图标
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(36.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(themeColor.copy(alpha = 0.1f)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = searchableItem.title.first().toString(),
-                                color = themeColor,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                        
-                        Text(
-                            text = searchableItem.title,
-                            color = MiuixTheme.colorScheme.onBackground,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                    
-                    // 简介信息 - 固定行数，统一高度
-                    Text(
-                        text = searchableItem.summary.ifEmpty { stringResource(R.string.common_no_description) },
-                        color = MiuixTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-                        fontSize = 11.sp,
-                        lineHeight = 14.sp,
-                        maxLines = 2,
-                        minLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                
-                // 底部路由信息
-                if (route.isNotEmpty()) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(4.dp)
-                                .clip(CircleShape)
-                                .background(themeColor)
-                        )
-                        Text(
-                            text = route,
-                            color = themeColor,
-                            fontSize = 9.sp,
-                            fontFamily = FontFamily.Monospace,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                } else {
-                    // 即使没有路由信息也保持占位高度
-                    Spacer(modifier = Modifier.height(16.dp))
-                }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalSharedTransitionApi::class)
-@Composable
-fun AppleStyleFeatureCard(
-    feature: HighlightFeature,
-    onClick: () -> Unit,
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
-) {
-    ModernFeatureCard(feature, onClick, sharedTransitionScope, animatedVisibilityScope)
-}
-
-@OptIn(ExperimentalSharedTransitionApi::class)
-@Composable
-fun CompactFeatureCard(
-    feature: HighlightFeature,
-    onClick: () -> Unit,
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
-) {
-    val searchableItem = feature.searchableItem
-    val route = feature.formattedRoute
-
-    // 为不同的功能分配不同的主题色
-    val themeColor = remember(searchableItem.key) {
-        val colors = listOf(
-            Color(0xFF6366F1), // 靛蓝
-            Color(0xFFEC4899), // 粉红
-            Color(0xFF10B981), // 绿色
-            Color(0xFFF59E0B), // 橙色
-            Color(0xFF8B5CF6), // 紫色
-            Color(0xFF14B8A6), // 青色
-        )
-        colors[abs(searchableItem.key.hashCode()) % colors.size]
-    }
-    
-    with(sharedTransitionScope) {
-        Box(
-            modifier = Modifier
-                .width(140.dp)
-                .height(100.dp)
-                .sharedBounds(
-                    sharedContentState = rememberSharedContentState(key = searchableItem.key),
-                    animatedVisibilityScope = animatedVisibilityScope
-                )
-                .clip(RoundedCornerShape(12.dp))
-                .background(MiuixTheme.colorScheme.surface)
-                .border(
-                    width = 1.dp,
-                    color = themeColor.copy(alpha = 0.3f),
-                    shape = RoundedCornerShape(12.dp)
-                )
-                .clickable(onClick = onClick)
-                .padding(12.dp)
-        ) {
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(24.dp)
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(themeColor.copy(alpha = 0.1f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = searchableItem.title.first().toString(),
-                            color = themeColor,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    
-                    Text(
-                        text = searchableItem.title,
-                        color = MiuixTheme.colorScheme.onBackground,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-                
-                if (searchableItem.summary.isNotEmpty()) {
-                    Text(
-                        text = searchableItem.summary,
-                        color = MiuixTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-                        fontSize = 10.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(4.dp)
-                            .clip(CircleShape)
-                            .background(themeColor)
-                    )
-                    Text(
-                        text = route,
-                        color = themeColor,
-                        fontSize = 9.sp,
-                        fontFamily = FontFamily.Monospace,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
-                    
-                    Icon(
-                        imageVector = Icons.Default.ChevronRight,
-                        contentDescription = null,
-                        tint = themeColor.copy(alpha = 0.7f),
-                        modifier = Modifier.size(12.dp)
-                    )
-                }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalSharedTransitionApi::class)
-@Composable
-fun HighlightFeatureCard(
-    feature: HighlightFeature,
-    onClick: () -> Unit,
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
-) {
-    val searchableItem = feature.searchableItem
-    val route = feature.formattedRoute
-    val summaryWithRoute = remember(searchableItem.summary, route) {
-        (searchableItem.summary) + if (route.isNotEmpty() && searchableItem.summary.isNotEmpty()) "\n$route" else route
-    }
-
-    with(sharedTransitionScope) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .sharedBounds(
-                    sharedContentState = rememberSharedContentState(key = searchableItem.key),
-                    animatedVisibilityScope = animatedVisibilityScope
-                )
-                .clip(RoundedCornerShape(16.dp))
-                .background(MiuixTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
-                .clickable(onClick = onClick)
-                .padding(16.dp)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = searchableItem.title,
-                        color = MiuixTheme.colorScheme.onBackground,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    if (summaryWithRoute.isNotEmpty()) {
-                        Text(
-                            text = summaryWithRoute,
-                            color = MiuixTheme.colorScheme.onBackground.copy(alpha = 0.6f),
-                            fontSize = 12.sp,
-                            lineHeight = 14.sp,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(top = 4.dp)
-                        )
-                    }
-                }
-
-                Spacer(Modifier.width(12.dp))
-
-                Icon(
-                    imageVector = Icons.Default.ChevronRight,
-                    contentDescription = null,
-                    tint = MiuixTheme.colorScheme.primary,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-        }
-    }
-}
-
-// 设备信息 - 混合风格设计
 @Composable
 fun DeviceInfoSection(
     info: DeviceInfo,
@@ -1256,76 +863,6 @@ fun InfoChip(icon: ImageVector, label: String, value: String) {
                 color = MiuixTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
             )
-        }
-    }
-}
-
-@OptIn(ExperimentalSharedTransitionApi::class)
-@Composable
-fun OfficialChannelCard(
-    navController: NavController,
-    sharedTransitionScope: SharedTransitionScope,
-    animatedVisibilityScope: AnimatedVisibilityScope
-) {
-    with(sharedTransitionScope) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .sharedBounds(
-                    sharedContentState = rememberSharedContentState(key = "about_group"),
-                    animatedVisibilityScope = animatedVisibilityScope
-                )
-                .clip(RoundedCornerShape(20.dp))
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(
-                            Color(0xFF667EEA),
-                            Color(0xFF764BA2)
-                        )
-                    )
-                )
-                .clickable { navController.navigate("about_group") }
-                .padding(20.dp)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.group),
-                        contentDescription = null,
-                        colorFilter = ColorFilter.tint(Color.White),
-                        modifier = Modifier.size(32.dp)
-                    )
-
-                    Column {
-                        Text(
-                            text = stringResource(id = R.string.official_channel),
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 16.sp
-                        )
-                        Text(
-                            text = stringResource(id = R.string.official_channel_subtitle),
-                            color = Color.White.copy(alpha = 0.8f),
-                            fontSize = 12.sp
-                        )
-                    }
-                }
-
-                Icon(
-                    imageVector = Icons.Default.ChevronRight,
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
         }
     }
 }

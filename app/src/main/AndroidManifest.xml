@@ -6,7 +6,7 @@
             android:name="com.suqi8.oshin.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
             android:protectionLevel="signature"
             tools:node="remove" />
-    <!-- Network: softupdate (GitHub HTTPS) + optional module feature fetches -->
+    <!-- Network: optional contributor avatar / docs fetches (soft-update GitHub checks disabled) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Umeng-only ACCESS_WIFI_STATE / READ_PHONE_STATE removed in hardened fork -->
@@ -15,8 +15,7 @@
     <uses-permission
             android:name="android.permission.READ_MEDIA_IMAGES"
             tools:ignore="SelectedPhotoAccess" />
-    <!-- APK install from softupdate -->
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- REQUEST_INSTALL_PACKAGES removed: in-app SoftUpdate / APK install path disabled -->
     <!-- Optional: some hooks write settings from app context -->
     <uses-permission
             android:name="android.permission.WRITE_SETTINGS"

@@ -364,67 +364,7 @@ fun Main_About(
             }
         }
 
-        val interactionSource = remember { MutableInteractionSource() }
-        val isPressed by interactionSource.collectIsPressedAsState()
-        val scale by animateFloatAsState(
-            targetValue = if (isPressed) 0.95f else 1f,
-            animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
-            label = ""
-        )
-        val (shadowColor, backgroundColor, borderColor) = if (isFinalDarkMode) {
-            Triple(Color(0x4D000000), Color(0x1FFFFFFF), integerArrayResource(R.array.my_card_stroke_gradient_colors_dark))
-        } else {
-            Triple(Color(0x40000000), Color(0x99FFFFFF), integerArrayResource(R.array.my_card_stroke_gradient_colors_light))
-        }
-        val buttonAlpha by derivedStateOf {
-            if (scroll.firstVisibleItemIndex > 0) 0f else (1f - (scroll.firstVisibleItemScrollOffset.toFloat() / 300)).coerceIn(0f, 1f)
-        }
-        with(sharedTransitionScope) {
-            Button(
-                modifier = Modifier
-                    .sharedBounds(
-                        sharedContentState = rememberSharedContentState(key = "update_card_transition"),
-                        animatedVisibilityScope = animatedVisibilityScope
-                    )
-                    .fillMaxWidth(0.8f)
-                    .wrapContentHeight()
-                    .padding(top = 430.dp)
-                    .offset(y = -(scroll.firstVisibleItemScrollOffset.toFloat() / 3).dp)
-                    .alpha(buttonAlpha)
-                    .align(Alignment.TopCenter)
-                    .scale(scale)
-                    .drawBehind {
-                        val strokeWidth = 1.5.dp.toPx()
-                        val inset = strokeWidth / 2
-                        drawRoundRect(
-                            brush = Brush.linearGradient(
-                                colors = listOf(
-                                    Color(borderColor[1]),
-                                    Color(borderColor[0])
-                                ),
-                                start = Offset(size.width / 2, 0f),
-                                end = Offset(size.width / 2, size.height)
-                            ),
-                            topLeft = Offset(inset, inset),
-                            size = Size(size.width - strokeWidth, size.height - strokeWidth),
-                            cornerRadius = CornerRadius(16.dp.toPx()),
-                            style = Stroke(width = strokeWidth)
-                        )
-                    }
-                    .shadow(
-                        elevation = 1.5.dp,
-                        shape = G2RoundedCornerShape(16.dp),
-                        clip = true,
-                        ambientColor = shadowColor,
-                        spotColor = shadowColor
-                    ),
-                onClick = { navController.navigate("software_update") },
-                interactionSource = interactionSource,
-                colors = backgroundColor
-            ) {
-                Text(text = stringResource(R.string.check_update), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colorScheme.onSurface)
-            }
-        }
+        // Hardened: 「检查更新」入口已移除；SoftUpdate 不再联网
     }
 }
 
@@ -520,23 +460,6 @@ private fun AboutActionsCard(
                     iconRes = R.drawable.settings,
                     position = CouiListItemPosition.Top,
                     onClick = { navController.navigate("about_setting") })
-            }
-        }
-        addline()
-        with(sharedTransitionScope) {
-            Box(
-                modifier = Modifier
-                    .sharedBounds(
-                        sharedContentState = rememberSharedContentState(key = "about_group"),
-                        animatedVisibilityScope = animatedVisibilityScope
-                    )
-                    .fillMaxWidth()
-                    .wrapContentHeight()
-            ) {
-                IconFunArrow(
-                    title = stringResource(R.string.official_channel),
-                    iconRes = R.drawable.group,
-                    onClick = { navController.navigate("about_group") })
             }
         }
         addline()

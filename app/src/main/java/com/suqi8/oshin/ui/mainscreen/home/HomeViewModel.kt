@@ -7,10 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.highcapable.yukihookapi.YukiHookAPI
 import com.suqi8.oshin.R
-import com.suqi8.oshin.data.repository.FeatureRepository
-import com.suqi8.oshin.ui.mainscreen.module.SearchableItem
 import com.suqi8.oshin.utils.AllowedRootCommand
-import com.suqi8.oshin.utils.RouteFormatter
 import com.suqi8.oshin.utils.executeCommand
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -48,25 +45,17 @@ data class DeviceInfo(
     val batteryDetailsLoaded: Boolean = false
 )
 
-data class HighlightFeature(
-    val searchableItem: SearchableItem,
-    val formattedRoute: String
-)
-
 data class HomeUiState(
     val moduleStatus: ModuleStatus = ModuleStatus(Status.LOADING),
     val rootStatus: RootStatus = RootStatus(Status.LOADING),
     val fridaStatus: FridaStatus = FridaStatus(Status.ERROR, "未连接"),
     val deviceInfo: DeviceInfo? = null,
-    val randomFeatures: List<HighlightFeature> = emptyList(),
     val isBatteryLoading: Boolean = false
 )
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    @ApplicationContext private val context: Context,
-    private val featureRepository: FeatureRepository,
-    private val routeFormatter: RouteFormatter
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -74,7 +63,6 @@ class HomeViewModel @Inject constructor(
 
     init {
         loadAllData()
-        loadRandomFeatures()
     }
 
     private fun loadAllData() {
@@ -94,21 +82,6 @@ class HomeViewModel @Inject constructor(
                     _uiState.update { it.copy(deviceInfo = info) }
                 }
             }
-        }
-    }
-
-    private fun loadRandomFeatures() {
-        viewModelScope.launch {
-            val allItems = featureRepository.getAllSearchableItems()
-            val highlightFeatures = allItems.shuffled().map { item ->
-                val routeId = item.route.substringAfter("feature/")
-                val formattedRoute = routeFormatter.formatRouteAsBreadcrumb(routeId)
-                HighlightFeature(
-                    searchableItem = item,
-                    formattedRoute = formattedRoute
-                )
-            }
-            _uiState.update { it.copy(randomFeatures = highlightFeatures) }
         }
     }
 

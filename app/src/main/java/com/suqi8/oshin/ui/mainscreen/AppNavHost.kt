@@ -11,9 +11,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.suqi8.oshin.ui.mainscreen.softupdate.SoftwareUpdatePage
 import com.suqi8.oshin.ui.mainscreen.about.about_contributors
-import com.suqi8.oshin.ui.mainscreen.about.about_group
 import com.suqi8.oshin.ui.mainscreen.about.about_references
 import com.suqi8.oshin.ui.mainscreen.about.about_setting
 import com.suqi8.oshin.ui.mainscreen.module.HideAppsNotice
@@ -22,8 +20,6 @@ import com.suqi8.oshin.ui.activity.func.StatusBarLayout.StatusBarLayout
 import com.suqi8.oshin.ui.activity.func.feature.OplusSettingsScreen
 import com.suqi8.oshin.ui.activity.func.romworkshop.RomWorkshop
 import com.suqi8.oshin.utils.SpringEasing
-import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.basic.rememberTopAppBarState
 import top.yukonga.miuix.kmp.utils.getWindowSize
 
 @OptIn(ExperimentalAnimationApi::class, ExperimentalSharedTransitionApi::class)
@@ -68,15 +64,7 @@ fun AppNavHost() {
                         animatedVisibilityScope = animatedVisibilityScope
                     )
                 }
-                composable("about_group") {
-                    val sharedTransitionScope = this@SharedTransitionLayout
-                    val animatedVisibilityScope = this
-                    about_group(
-                        navController = navController,
-                        sharedTransitionScope = sharedTransitionScope,
-                        animatedVisibilityScope = animatedVisibilityScope
-                    )
-                }
+                // about_group (Official channel / Telegram / QQ) route removed
                 composable("about_references") {
                     val sharedTransitionScope = this@SharedTransitionLayout
                     val animatedVisibilityScope = this
@@ -104,16 +92,7 @@ fun AppNavHost() {
                         animatedVisibilityScope = animatedVisibilityScope
                     )
                 }
-                composable("software_update") {
-                    val sharedTransitionScope = this@SharedTransitionLayout
-                    val animatedVisibilityScope = this
-                    SoftwareUpdatePage(
-                        navController = navController,
-                        topAppBarScrollBehavior = MiuixScrollBehavior(rememberTopAppBarState()),
-                        sharedTransitionScope = sharedTransitionScope,
-                        animatedVisibilityScope = animatedVisibilityScope
-                    )
-                }
+                // software_update route removed — SoftUpdate neutralized / no remote checks
                 composable("feature/systemui\\status_bar\\StatusBarLayout") {
                     StatusBarLayout(navController)
                 }

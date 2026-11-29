@@ -424,6 +424,8 @@ Root 命令仅允许白名单操作。关于页保留原作者致谢信息。
     <string name="section_subtitle_highlights">为你推荐的实用功能</string>
     <string name="official_channel_subtitle">加入我们的社区</string>
     <string name="check_update">检测更新</string>
+    <string name="update_disabled_message">应用内检查更新已禁用（隐私强化版）；请从 GitHub Releases 手动获取。</string>
+    <string name="community_page_removed">官方频道 / 社区推广入口已移除。</string>
     <string name="add_more_desktop_layouts">添加更多桌面布局</string>
     <string name="add_more_desktop_layouts_desc">开启后将增加 2x2 至 20x20 的所有布局</string>
     <string name="custom_blur_corner">自定义模糊圆角</string>

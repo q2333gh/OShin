@@ -250,7 +250,7 @@ OShin（原名 OPatch）按「应用 → 页面 → 选项」组织功能：在�
 ## 反馈与社区
 
 - 本 fork 问题与建议：[q2333gh/OShin Issues](https://github.com/q2333gh/OShin/issues)
-- 上游社区（可选）：[Telegram](https://t.me/OPatchA) · [QQ 群 740266099](https://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=dbP78P2qCYuR2RxGtwmwCrlMCsh2MB2N&authKey=uTkJAGf0gg7%2Fx%2B3OBPrf%2F%2FnyZY2ntPNvnz6%2BTUo%2BHa0Pe%2F%2FqtXvK%2BSJ3%2B4PS0zbO&noverify=0&group_code=740266099)
+- 上游社区链接已从本 fork 的应用内与文档推广面移除；如需上游讨论请自行前往原仓库说明
 
 ## 源码说明
 
@@ -314,6 +314,8 @@ cd OShin
 - 已 **移除全部友盟 SDK**、广告联盟与相关初始化 / 权限 / ProGuard 规则
 - 已 **取消中国地区启动验证**（`VerifyDialog` 为空操作，不阻塞启动）
 - 「关于」页 **作者致谢保留**；强制 QQ/酷安推广卡、捐赠页与 mikusignal 官网入口已去掉；GitHub 指向本 fork
+- 首页 **今日亮点**、**官方频道**卡片，以及关于页官方频道 / Telegram / QQ 社区页已移除
+- **「检查更新」/ SoftUpdate 已禁用**（不访问 GitHub API、不下载 APK）；请从本仓库 Releases 手动安装
 - 远程推广轮播、静默电池 sysfs 采集、开放 `su`、cpufreq / 改机名 Root 玩具、GitHub PAT 本地存储、MCP 控制面、明文 HTTP 等亦已移除或收紧
 
 其余模块功能默认关闭策略不变。构建与 CI 说明见 [AGENTS.md](./AGENTS.md)。

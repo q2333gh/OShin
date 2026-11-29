@@ -250,7 +250,7 @@ Liquid Glass, Immersive Light, the colourful Fluid Cloud glow, and heads-up anim
 ## Feedback and community
 
 - Fork issues: [q2333gh/OShin Issues](https://github.com/q2333gh/OShin/issues)
-- Upstream community (optional): [Telegram](https://t.me/OPatchA)
+- Upstream community promo links are removed from this fork’s in-app UI and README push surfaces; see the original upstream repo if you need them
 
 ## Source code notice
 
@@ -314,6 +314,8 @@ Upstream asked redistributors not to alter About credits, Umeng SDK, or China-re
 - **Umeng / ad SDKs** fully removed (init, permissions, ProGuard keeps)
 - **China-region launch verification** neutralized (`VerifyDialog` is a no-op)
 - **Author attribution / thanks** kept on About; forced QQ/CoolApk promo card, donate page, and mikusignal website entry removed; GitHub points at `q2333gh/OShin`
+- Home **Today’s Highlights** and **Official channel** card removed; About official-channel / Telegram / QQ community page removed
+- **In-app “Check for updates” / SoftUpdate disabled** (no GitHub API, no APK download); install manually from this repo’s Releases
 - Remote promo carousel, silent battery sysfs harvest, open-ended `su`, cpufreq / device-name root toys, GitHub PAT storage, MCP control plane, and cleartext HTTP removed or tightened
 
 Module features remain default-off. Build / CI notes: [AGENTS.md](./AGENTS.md).

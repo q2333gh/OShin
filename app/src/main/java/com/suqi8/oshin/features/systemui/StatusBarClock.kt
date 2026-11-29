@@ -11,7 +11,6 @@ import com.suqi8.oshin.models.Slider
 import com.suqi8.oshin.models.StringInput
 import com.suqi8.oshin.models.StringResource
 import com.suqi8.oshin.models.Switch
-import com.suqi8.oshin.models.UrlAction
 
 object StatusBarClock {
     val definition = PageDefinition(
@@ -179,11 +178,8 @@ object StatusBarClock {
                         key = "CustomClockStyle",
                         title = StringResource(R.string.clock_format),
                         defaultValue = "HH:mm"
-                    ),
-                    UrlAction(
-                        title = StringResource(R.string.clock_format_example),
-                        url = "https://oshin.mikusignal.top/docs/timeformat.html"
                     )
+                    // Hardened: mikusignal remote docs UrlAction removed
                 )
             )
         )
