@@ -6,6 +6,7 @@ pluginManagement {
         mavenCentral()       // Maven 中央仓库。
         google()             // Google 的 Maven 仓库，用于存放 Android 相关库和插件。
         maven("https://jitpack.io") // JitPack 仓库，用于轻松构建任何 GitHub/GitLab 项目。
+        maven("https://api.xposed.info/")  // Xposed API artifacts
 
     }
 }
@@ -19,6 +20,7 @@ dependencyResolutionManagement {
         mavenCentral()
         google()
         maven("https://jitpack.io")
+        maven("https://api.xposed.info/")  // Xposed API artifacts
 
     }
 }
