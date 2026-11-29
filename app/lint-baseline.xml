@@ -1302,13 +1302,6 @@
     </issue>
 
     <issue
-        id="IconLocation"
-        message="Found bitmap drawable `res/drawable/qq_pic_merged_1727926207595.jpg` in densityless folder">
-        <location
-            file="src/main/res/drawable/qq_pic_merged_1727926207595.jpg"/>
-    </issue>
-
-    <issue
         id="HardcodedText"
         message="Hardcoded string &quot;功能&quot;, should use `@string` resource"
         errorLine1="            android:title=&quot;功能&quot;"

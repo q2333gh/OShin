@@ -8,6 +8,7 @@ import java.util.concurrent.TimeUnit
 /**
  * Whitelisted root operations only. Arbitrary shell strings are rejected.
  * Hardened fork: no open-ended `su -c <user string>`.
+ * CPU frequency toys and device-name writes were removed to shrink root attack surface.
  */
 sealed class AllowedRootCommand {
     data object PingRoot : AllowedRootCommand()
@@ -16,15 +17,8 @@ sealed class AllowedRootCommand {
     data object KillSystemUi : AllowedRootCommand()
     data object Reboot : AllowedRootCommand()
     data object ReadBatterySysfs : AllowedRootCommand()
-    data object CountCpuCores : AllowedRootCommand()
 
     data class KillPackage(val packageName: String) : AllowedRootCommand()
-    data class SetDeviceName(val name: String) : AllowedRootCommand()
-    data class ReadCpuAvailableFrequencies(val core: Int) : AllowedRootCommand()
-    data class ReadCpuMaxFreq(val core: Int) : AllowedRootCommand()
-    data class ReadCpuMinFreq(val core: Int) : AllowedRootCommand()
-    data class WriteCpuMaxFreq(val core: Int, val frequency: String) : AllowedRootCommand()
-    data class WriteCpuMinFreq(val core: Int, val frequency: String) : AllowedRootCommand()
 
     fun toShellOrNull(): String? = when (this) {
         PingRoot -> "echo Connected"
@@ -42,42 +36,14 @@ sealed class AllowedRootCommand {
             echo "health=$(cat /sys/class/power_supply/battery/health 2>/dev/null)"
             echo "chip_soc=$(cat /sys/class/oplus_chg/battery/chip_soc 2>/dev/null)"
         """.trimIndent()
-        CountCpuCores -> "ls /sys/devices/system/cpu/ | grep -E 'cpu[0-9]+' | wc -l"
         is KillPackage -> {
             if (!PACKAGE_NAME_REGEX.matches(packageName)) null
             else "pkill -f $packageName"
-        }
-        is SetDeviceName -> {
-            val sanitized = name.replace("'", "").replace("\n", "").replace("\r", "").take(64)
-            if (sanitized.isEmpty()) null
-            else "settings put global revise_device_name '$sanitized'"
-        }
-        is ReadCpuAvailableFrequencies -> {
-            if (!isValidCore(core)) null
-            else "cat /sys/devices/system/cpu/cpu$core/cpufreq/scaling_available_frequencies"
-        }
-        is ReadCpuMaxFreq -> {
-            if (!isValidCore(core)) null
-            else "cat /sys/devices/system/cpu/cpu$core/cpufreq/scaling_max_freq"
-        }
-        is ReadCpuMinFreq -> {
-            if (!isValidCore(core)) null
-            else "cat /sys/devices/system/cpu/cpu$core/cpufreq/scaling_min_freq"
-        }
-        is WriteCpuMaxFreq -> {
-            if (!isValidCore(core) || !FREQUENCY_REGEX.matches(frequency)) null
-            else "echo $frequency > /sys/devices/system/cpu/cpu$core/cpufreq/scaling_max_freq"
-        }
-        is WriteCpuMinFreq -> {
-            if (!isValidCore(core) || !FREQUENCY_REGEX.matches(frequency)) null
-            else "echo $frequency > /sys/devices/system/cpu/cpu$core/cpufreq/scaling_min_freq"
         }
     }
 
     private companion object {
         val PACKAGE_NAME_REGEX = Regex("^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$")
-        val FREQUENCY_REGEX = Regex("^[0-9]+$")
-        fun isValidCore(core: Int): Boolean = core in 0..127
     }
 }
 

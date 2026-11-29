@@ -35,10 +35,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -56,9 +54,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -70,7 +65,6 @@ import com.suqi8.oshin.R
 import com.suqi8.oshin.ui.activity.components.Card
 import com.suqi8.oshin.ui.activity.components.FunPage
 import com.suqi8.oshin.ui.activity.components.addline
-import com.suqi8.oshin.ui.activity.components.LiquidButton
 import com.suqi8.oshin.utils.BaseMarkdown
 import com.suqi8.oshin.utils.formatDate
 import com.suqi8.oshin.utils.formatTimeAgo
@@ -82,17 +76,12 @@ import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
 import top.yukonga.miuix.kmp.basic.ProgressIndicatorDefaults
 import top.yukonga.miuix.kmp.basic.ScrollBehavior
 import top.yukonga.miuix.kmp.basic.TabRow
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.basic.TextField
-import top.yukonga.miuix.kmp.extra.SuperDialog
-import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.icons.other.GitHub
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 import top.yukonga.miuix.kmp.utils.scrollEndHaptic
@@ -144,8 +133,6 @@ fun SoftwareUpdatePage(
     var releaseType by remember { mutableIntStateOf(viewModel.getSavedUpdateChannel()) }
     val isDebugEnabled = remember { context.prefs("settings").getBoolean("Debug", false) }
     val currentVersion = rememberCurrentVersion(context)
-    val showTokenDialog = remember { mutableStateOf(false) }
-
     val installLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
@@ -156,10 +143,6 @@ fun SoftwareUpdatePage(
 
     LaunchedEffect(releaseType) {
         viewModel.fetchReleases(releaseType)
-    }
-
-    LaunchedEffect(Unit) {
-        viewModel.checkTokenStatus()
     }
 
     // 计算实际状态
@@ -210,19 +193,6 @@ fun SoftwareUpdatePage(
             sharedTransitionScope = sharedTransitionScope,
             animatedVisibilityScope = animatedVisibilityScope,
             animationKey = "update_card_transition",
-            action = { backdrop ->
-                LiquidButton(
-                    onClick = { showTokenDialog.value = true },
-                    modifier = Modifier.size(40.dp),
-                    backdrop = backdrop
-                ) {
-                    Icon(
-                        imageVector = MiuixIcons.Other.GitHub,
-                        contentDescription = stringResource(R.string.update_page_github_token_desc),
-                        tint = MiuixTheme.colorScheme.onBackground
-                    )
-                }
-            }
         ) { padding ->
             var showHistory by remember { mutableStateOf(false) }
 
@@ -338,22 +308,6 @@ fun SoftwareUpdatePage(
                 }
             }
 
-            // Token 输入对话框
-            TokenEntryDialog(
-                show = showTokenDialog,
-                currentToken = viewModel.currentToken,
-                onDismiss = { showTokenDialog.value = false },
-                onSave = { token ->
-                    viewModel.saveToken(token)
-                    showTokenDialog.value = false
-                    scope.launch { viewModel.fetchReleases(releaseType) }
-                },
-                onClear = {
-                    viewModel.clearToken()
-                    showTokenDialog.value = false
-                    scope.launch { viewModel.fetchReleases(releaseType) }
-                }
-            )
         }
     }
 }
@@ -719,62 +673,3 @@ private fun CardStatusRow(
     }
 }
 
-// ============ Token 对话框 ============
-
-@Composable
-private fun TokenEntryDialog(
-    show: MutableState<Boolean>,
-    currentToken: String?,
-    onDismiss: () -> Unit,
-    onSave: (String) -> Unit,
-    onClear: () -> Unit
-) {
-    var tokenInput by remember { mutableStateOf(currentToken ?: "") }
-
-    SuperDialog(
-        show = show,
-        title = stringResource(R.string.token_dialog_title),
-        onDismissRequest = onDismiss,
-        summary = stringResource(R.string.token_dialog_summary)
-    ) {
-        TextField(
-            value = tokenInput,
-            onValueChange = { tokenInput = it },
-            label = stringResource(R.string.token_dialog_label),
-            singleLine = true,
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Password,
-                imeAction = ImeAction.Done
-            ),
-            backgroundColor = MiuixTheme.colorScheme.secondaryContainer,
-            modifier = Modifier.fillMaxWidth()
-        )
-        Spacer(Modifier.height(16.dp))
-        Column(modifier = Modifier.fillMaxWidth()) {
-            TextButton(
-                text = stringResource(R.string.ok),
-                onClick = { onSave(tokenInput.trim()) },
-                colors = ButtonDefaults.textButtonColorsPrimary(),
-                enabled = tokenInput.isNotBlank(),
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(Modifier.height(12.dp))
-
-            if (!currentToken.isNullOrBlank()) {
-                TextButton(
-                    text = stringResource(R.string.token_dialog_clear),
-                    onClick = onClear,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Spacer(Modifier.height(12.dp))
-            }
-
-            TextButton(
-                text = stringResource(R.string.cancel),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-    }
-}

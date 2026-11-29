@@ -181,15 +181,12 @@
     <string name="auto_start_max_limit">自启动最大数量</string>
     <string name="auto_start_default_hint">默认5为不更改</string>
     <string name="privacy_title">隐私授权提示</string>
-    <string name="privacy_content">
-为保障应用正常运行与服务质量，我们需要收集您的部分设备信息用于数据统计和分析，具体包括：\n
-- 设备标识符（如Android ID）\n
-- 应用版本及运行状态\n
-- 设备型号和系统版本\n
-- LSPosed 版本\n
-- Magisk/KernelSU版本等\n
-- 网络类型及运营商信息\n\n
-所有数据均会进行加密处理，不会关联个人身份，数据仅用于产品功能优化，不会共享给第三方
+<string name="privacy_content">
+本隐私强化 fork（q2333gh/OShin）不会向友盟或其他第三方分析 SDK 上报数据。
+
+模块功能默认关闭；更新检查默认关闭，开启后仅请求 GitHub Releases（q2333gh/OShin）。
+
+Root 命令仅允许白名单操作。关于页保留原作者致谢信息。
 </string>
     <string name="split_screen_multi_window">分屏与小窗</string>
     <string name="remove_all_small_window_restrictions">移除全部开启小窗限制</string>
@@ -503,10 +500,6 @@
     <string name="remove_themestore_splash_ads">移除开屏广告</string>
     <string name="remove_themestore_upgrade">禁止升级</string>
     <string name="disable_bottom_bar_glass">禁用底部栏玻璃效果</string>
-    <string name="carousel_display_mode">轮播图显示设置</string>
-    <string name="carousel_mode_all">全部显示</string>
-    <string name="carousel_mode_important_ad">重要信息和广告</string>
-    <string name="carousel_mode_important">仅重要信息(14天后恢复)</string>
     <string name="disable_pager_blur_effect">禁用页面切换模糊效果</string>
     <string name="simple_home_mode">首页简洁模式</string>
     <string name="module_is_activated">模块已激活</string>

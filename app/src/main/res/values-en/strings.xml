@@ -181,15 +181,12 @@
     <string name="auto_start_max_limit">Max Auto-Start Apps</string>
     <string name="auto_start_default_hint">Default is 5 (no change)</string>
     <string name="privacy_title">Privacy Authorization Notice</string>
-    <string name="privacy_content">
-To ensure the normal operation of the application and the quality of service, we need to collect some of your device information for data statistics and analysis, including:\n
-- Device identifiers (such as Android ID)\n
-- Application version and running status\n
-- Device model and system version\n
-- LSPosed version\n
-- Magisk/KernelSU version, etc.\n
-- Network type and operator information\n\n
-All data will be encrypted and will not be associated with personal identity. The data is only used for product feature optimization and will not be shared with third parties.
+<string name="privacy_content">
+This privacy-hardened fork (q2333gh/OShin) does not phone home to Umeng or other third-party analytics SDKs.
+
+Module features stay default-off. Update checks are default-off and only query GitHub Releases for q2333gh/OShin when enabled.
+
+Root commands are whitelisted only. Author attribution remains on the About page.
 </string>
     <string name="split_screen_multi_window">Split-screen &amp; Floating Window</string>
     <string name="remove_all_small_window_restrictions">Remove All Floating Window Restrictions</string>

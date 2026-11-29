@@ -1,10 +1,8 @@
 package com.suqi8.oshin.ui.mainscreen.about
 
 import android.annotation.SuppressLint
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Environment
 import android.os.StatFs
 import android.os.storage.StorageManager
@@ -33,15 +31,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -50,7 +45,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,9 +68,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -98,20 +90,13 @@ import com.suqi8.oshin.ui.activity.components.SuperArrow
 import com.suqi8.oshin.ui.activity.components.addline
 import com.suqi8.oshin.ui.mainscreen.LocalColorMode
 import com.suqi8.oshin.ui.theme.BgEffectView
-import com.suqi8.oshin.utils.AllowedRootCommand
-import com.suqi8.oshin.utils.executeCommand
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.ScrollBehavior
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextButton
-import top.yukonga.miuix.kmp.basic.TextField
-import top.yukonga.miuix.kmp.extra.SuperDialog
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme
 import top.yukonga.miuix.kmp.utils.G2RoundedCornerShape
@@ -134,7 +119,7 @@ fun Main_About(
     animatedVisibilityScope: AnimatedVisibilityScope
 ) {
     val context = LocalContext.current
-    val showDeviceNameDialog = remember { mutableStateOf(false) }
+    // Display-only: hardened fork removed root SetDeviceName write toy
     val deviceName: MutableState<String> = remember {
         mutableStateOf(
             Settings.Global.getString(
@@ -143,7 +128,6 @@ fun Main_About(
             ) ?: ""
         )
     }
-    val deviceNameCache: MutableState<String> = remember { mutableStateOf(deviceName.value) }
     val physicalTotalStorage = formatSize(getPhysicalTotalStorage(context))
     val usedStorage = formatSize(getUsedStorage())
 
@@ -275,56 +259,12 @@ fun Main_About(
                         .padding(bottom = 6.dp)
                         .alpha(cardAlpha)
                 ) {
-                    val coroutineScope = rememberCoroutineScope()
                     FunArrow(
                         title = stringResource(R.string.Device_Name),
                         position = CouiListItemPosition.Top,
                         rightText = deviceName.value,
-                        onClick = {
-                            showDeviceNameDialog.value = true
-                        }
+                        onClick = { /* display-only; root rename removed */ }
                     )
-                    if (showDeviceNameDialog.value) {
-                        SuperDialog(
-                            title = stringResource(R.string.Device_Name),
-                            onDismissRequest = { showDeviceNameDialog.value = false },
-                            show = showDeviceNameDialog
-                        ) {
-                            TextField(
-                                value = deviceNameCache.value,
-                                onValueChange = { deviceNameCache.value = it },
-                                backgroundColor = colorScheme.secondaryContainer,
-                                label = "",
-                                modifier = Modifier.padding(),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done)
-                            )
-                            Spacer(Modifier.height(12.dp))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                TextButton(
-                                    modifier = Modifier.weight(1f),
-                                    text = stringResource(R.string.cancel),
-                                    onClick = { showDeviceNameDialog.value = false }
-                                )
-                                Spacer(Modifier.width(12.dp))
-                                TextButton(
-                                    modifier = Modifier.weight(1f),
-                                    text = stringResource(R.string.ok),
-                                    colors = ButtonDefaults.textButtonColorsPrimary(),
-                                    onClick = {
-                                        deviceName.value = deviceNameCache.value
-                                        showDeviceNameDialog.value = false
-                                        coroutineScope.launch(Dispatchers.IO) {
-                                            // Whitelisted + user-confirmed; gated behind dialog OK
-                                            executeCommand(AllowedRootCommand.SetDeviceName(deviceName.value))
-                                        }
-                                    }
-                                )
-                            }
-                        }
-                    }
                     addline()
                     FunArrow(title = stringResource(R.string.Device_Memory),
                         rightText = "$usedStorage / $physicalTotalStorage",
@@ -354,8 +294,6 @@ fun Main_About(
                     }
                 }
             }
-            item { SmallTitle(text = stringResource(R.string.by_the_way)) }
-            item { CommunityCard(context) }
             item { SmallTitle(text = stringResource(R.string.thank)) }
             item {
                 ThanksCard(
@@ -498,30 +436,6 @@ private fun InfoItem(label: String, value: String) {
     }
 }
 
-@Composable
-private fun CommunityCard(context: Context) {
-    Card(modifier = Modifier
-        .fillMaxWidth()
-        .padding(horizontal = 12.dp)
-        .padding(bottom = 6.dp)) {
-        Card(Modifier.padding(10.dp)) {
-            Image(painter = painterResource(R.drawable.qq_pic_merged_1727926207595), contentDescription = null, modifier = Modifier.fillMaxWidth())
-        }
-        val toastMessage = stringResource(R.string.please_install_cool_apk)
-        FunArrow(title = stringResource(R.string.go_to_his_homepage),
-            position = CouiListItemPosition.Bottom,
-            onClick = {
-            val coolApkUri = Uri.parse("coolmarket://u/894238")
-            val intent = Intent(Intent.ACTION_VIEW, coolApkUri)
-            try {
-                context.startActivity(intent)
-            } catch (e: ActivityNotFoundException) {
-                Toast.makeText(context, toastMessage, Toast.LENGTH_SHORT).show()
-            }
-        })
-    }
-}
-
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun ThanksCard(
@@ -607,16 +521,11 @@ private fun AboutActionsCard(
             }
         }
         addline()
-        IconFunArrow(
-            title = stringResource(R.string.donors),
-            iconRes = R.drawable.donors,
-            onClick = { openUrl(context, "https://oshin.mikusignal.top/docs/donate.html") })
-        addline()
         with(sharedTransitionScope) {
             Box(
                 modifier = Modifier
                     .sharedBounds(
-                        sharedContentState = rememberSharedContentState(key = "about_group"), // <-- Key
+                        sharedContentState = rememberSharedContentState(key = "about_group"),
                         animatedVisibilityScope = animatedVisibilityScope
                     )
                     .fillMaxWidth()
@@ -630,15 +539,10 @@ private fun AboutActionsCard(
         }
         addline()
         IconFunArrow(
-            title = stringResource(R.string.official_website),
-            iconRes = R.drawable.website,
-            onClick = { openUrl(context, "https://oshin.mikusignal.top/") })
-        addline()
-        IconFunArrow(
             title = "GitHub",
             summary = stringResource(R.string.github_summary),
             iconRes = R.drawable.github,
-            onClick = { openUrl(context, "https://github.com/suqi8/OShin") })
+            onClick = { openUrl(context, "https://github.com/q2333gh/OShin") })
         addline()
         IconFunArrow(
             title = stringResource(R.string.contribute_translation),
@@ -648,7 +552,7 @@ private fun AboutActionsCard(
             onClick = {
                 openUrl(
                     context,
-                    "https://github.com/suqi8/OShin/tree/master/app/src/main/res"
+                    "https://github.com/q2333gh/OShin/tree/master/app/src/main/res"
                 )
             })
     }

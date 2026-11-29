@@ -59,15 +59,14 @@ class UpdateViewModel @Inject constructor(
 
     private val TAG = "UpdateViewModel"
     private val gson = Gson()
-    private val GITHUB_TOKEN_KEY = "github_pat"
     private val NON_NUMERIC_REGEX = Regex("[^0-9.]")
+    private val LEGACY_GITHUB_TOKEN_KEY = "github_pat"
 
     // UI 状态
     var releases by mutableStateOf<List<GitHubRelease>>(emptyList())
     var isLoading by mutableStateOf(false)
     var error by mutableStateOf<String?>(null)
     var isDownloading by mutableStateOf(false)
-    var currentToken by mutableStateOf<String?>(null)
     private var hasAutoChecked = false
 
     // 下载进度状态
@@ -88,24 +87,19 @@ class UpdateViewModel @Inject constructor(
     // Release 缓存
     private val releaseCache = mutableMapOf<Int, List<GitHubRelease>>()
 
-    // 懒加载 HTTP 客户端
+    // Plain HTTPS client — hardened fork: no local GitHub PAT storage
     private val httpClient: OkHttpClient by lazy {
-        createHttpClientWithAuth()
+        OkHttpClient.Builder()
+            .followRedirects(true)
+            .connectTimeout(GitHubConfig.CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .readTimeout(GitHubConfig.READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .writeTimeout(GitHubConfig.WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .build()
     }
 
     init {
-        loadTokenFromPrefs()
-    }
-
-    // ============ Token 管理 ============
-
-    private fun loadTokenFromPrefs() {
-        val token = context.prefs("settings").getString(GITHUB_TOKEN_KEY, "")
-        currentToken = token.ifBlank { null }
-    }
-
-    fun checkTokenStatus() {
-        loadTokenFromPrefs()
+        // Drop any previously stored PAT from older builds
+        context.prefs("settings").edit { remove(LEGACY_GITHUB_TOKEN_KEY) }
     }
 
     fun setAutoDownloadFlag() {
@@ -149,52 +143,6 @@ class UpdateViewModel @Inject constructor(
                 _updateCheckResult.value = latestRelease
             }
         }
-    }
-
-    fun saveToken(token: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            context.prefs("settings").edit { putString(GITHUB_TOKEN_KEY, token) }
-            withContext(Dispatchers.Main) {
-                currentToken = token.ifBlank { null }
-            }
-        }
-    }
-
-    fun clearToken() {
-        viewModelScope.launch(Dispatchers.IO) {
-            context.prefs("settings").edit { remove(GITHUB_TOKEN_KEY) }
-            withContext(Dispatchers.Main) {
-                currentToken = null
-            }
-        }
-    }
-
-    // ============ HTTP 客户端 ============
-
-    private fun createHttpClientWithAuth(): OkHttpClient {
-        val token = getTokenFromPrefs()
-        return OkHttpClient.Builder()
-            .followRedirects(true)
-            .connectTimeout(GitHubConfig.CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            .readTimeout(GitHubConfig.READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            .writeTimeout(GitHubConfig.WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-            .apply {
-                if (!token.isNullOrBlank()) {
-                    addInterceptor { chain ->
-                        chain.proceed(
-                            chain.request().newBuilder()
-                                .header("Authorization", "Bearer $token")
-                                .build()
-                        )
-                    }
-                }
-            }
-            .build()
-    }
-
-    private fun getTokenFromPrefs(): String? {
-        val token = context.prefs("settings").getString(GITHUB_TOKEN_KEY, "")
-        return token.ifBlank { null }
     }
 
     // ============ 版本比较 ============

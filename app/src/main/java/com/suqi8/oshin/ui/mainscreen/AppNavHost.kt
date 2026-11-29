@@ -19,7 +19,6 @@ import com.suqi8.oshin.ui.mainscreen.about.about_setting
 import com.suqi8.oshin.ui.mainscreen.module.HideAppsNotice
 import com.suqi8.oshin.ui.activity.feature.featureScreen
 import com.suqi8.oshin.ui.activity.func.StatusBarLayout.StatusBarLayout
-import com.suqi8.oshin.ui.activity.func.cpu_freq
 import com.suqi8.oshin.ui.activity.func.feature.OplusSettingsScreen
 import com.suqi8.oshin.ui.activity.func.romworkshop.RomWorkshop
 import com.suqi8.oshin.utils.SpringEasing
@@ -91,15 +90,6 @@ fun AppNavHost() {
                     val sharedTransitionScope = this@SharedTransitionLayout
                     val animatedVisibilityScope = this
                     about_contributors(
-                        navController = navController,
-                        sharedTransitionScope = sharedTransitionScope,
-                        animatedVisibilityScope = animatedVisibilityScope
-                    )
-                }
-                composable("func\\cpu_freq") {
-                    val sharedTransitionScope = this@SharedTransitionLayout
-                    val animatedVisibilityScope = this
-                    cpu_freq(
                         navController = navController,
                         sharedTransitionScope = sharedTransitionScope,
                         animatedVisibilityScope = animatedVisibilityScope

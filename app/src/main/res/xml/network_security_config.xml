@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <base-config cleartextTrafficPermitted="true">
+    <!-- Hardened fork: HTTPS only (Umeng / Gitee cleartext feeds removed) -->
+    <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
-            <!-- Add any trusted certificates here if needed -->
+            <certificates src="system" />
         </trust-anchors>
     </base-config>
 </network-security-config>
