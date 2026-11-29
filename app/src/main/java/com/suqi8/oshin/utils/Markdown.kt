@@ -12,7 +12,6 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.sp
-import com.mikepenz.markdown.coil3.Coil3ImageTransformerImpl
 import com.mikepenz.markdown.compose.Markdown
 import com.mikepenz.markdown.compose.components.markdownComponents
 import com.mikepenz.markdown.compose.elements.MarkdownHighlightedCodeBlock
@@ -72,13 +71,13 @@ fun BaseMarkdown(
         }
     }
 
+    // No Coil network image transformer — offline-only markdown (hardened fork)
     Markdown(
         content,
         colors = markdownColor(),
         modifier = modifier,
         extendedSpans = extendedSpans,
         components = components, // 使用缓存的 components
-        imageTransformer = Coil3ImageTransformerImpl, // 应用通用转换器
         typography = typography // 使用传入的排版
     )
 }

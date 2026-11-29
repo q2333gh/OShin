@@ -11,7 +11,6 @@ import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
 import com.highcapable.yukihookapi.hook.factory.method
 import org.luckypray.dexkit.DexKitBridge
 import java.lang.reflect.Modifier
-import java.net.HttpURLConnection
 
 class ota : YukiBaseHooker() {
     override fun onHook() {

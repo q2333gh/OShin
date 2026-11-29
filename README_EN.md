@@ -18,7 +18,7 @@ Status bar, control center, launcher, lock screen and the system framework: 70+ 
 
 </div>
 
-> **This repository is the privacy-hardened fork [q2333gh/OShin](https://github.com/q2333gh/OShin)**: Umeng SDK / ads / remote carousel and launch verification removed; root commands whitelisted; updates retargeted to this repo. AGPL-3.0 retained. Upstream's Umeng / China-verify keep requirements are **intentionally not followed** here. Package id remains `com.suqi8.oshin` (uninstall conflict with upstream).
+> **This repository is the privacy-hardened fork [q2333gh/OShin](https://github.com/q2333gh/OShin)**: Umeng SDK / ads / remote carousel / SoftUpdate / privacy & launch gates removed; root commands whitelisted; module has no `INTERNET` — install from this repo’s Releases. AGPL-3.0 retained. Upstream's Umeng / China-verify keep requirements are **intentionally not followed** here. Package id remains `com.suqi8.oshin` (uninstall conflict with upstream).
 
 ## Screenshots
 
@@ -313,10 +313,11 @@ Upstream asked redistributors not to alter About credits, Umeng SDK, or China-re
 
 - **Umeng / ad SDKs** fully removed (init, permissions, ProGuard keeps)
 - **China-region launch verification** neutralized (`VerifyDialog` is a no-op)
-- **Author attribution / thanks** kept on About; forced QQ/CoolApk promo card, donate page, and mikusignal website entry removed; GitHub points at `q2333gh/OShin`
+- **Author / contributor thanks text** kept on About; forced QQ/CoolApk promo card, donate page, contributor profile deep-links / remote avatars, and mikusignal website entry removed; GitHub points at `q2333gh/OShin`
 - Home **Today’s Highlights** and **Official channel** card removed; About official-channel / Telegram / QQ community page removed
-- **In-app “Check for updates” / SoftUpdate disabled** (no GitHub API, no APK download); install manually from this repo’s Releases
-- Remote promo carousel, silent battery sysfs harvest, open-ended `su`, cpufreq / device-name root toys, GitHub PAT storage, MCP control plane, and cleartext HTTP removed or tightened
+- **In-app “Check for updates” / SoftUpdate removed** (no GitHub API, no APK download, no PAT, dead strings purged); install manually from this repo’s Releases
+- **Startup privacy consent dialog removed**; module Manifest **no longer declares `INTERNET`**
+- Remote promo carousel, silent battery sysfs harvest, open-ended `su`, cpufreq / device-name root toys, GitHub PAT storage, MCP control plane, cleartext HTTP, and Coil remote images removed or tightened
 
 Module features remain default-off. Build / CI notes: [AGENTS.md](./AGENTS.md).
 

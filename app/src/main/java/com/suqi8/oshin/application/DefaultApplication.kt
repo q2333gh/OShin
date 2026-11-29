@@ -7,7 +7,7 @@ import dagger.hilt.android.HiltAndroidApp
 
 /**
  * Hardened fork: no third-party SDK init (Umeng / ads / analytics removed).
- * SoftUpdate disabled — clear legacy GitHub PAT / auto-check prefs on launch.
+ * SoftUpdate fully removed — scrub legacy GitHub PAT / auto-check / privacy prefs on launch.
  */
 @HiltAndroidApp
 class DefaultApplication : ModuleApplication() {
@@ -17,7 +17,8 @@ class DefaultApplication : ModuleApplication() {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
         prefs("settings").edit {
             remove("github_pat")
-            putBoolean("auto_check_update", false)
+            remove("privacy")
+            remove("auto_check_update")
         }
     }
 }

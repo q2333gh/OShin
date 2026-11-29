@@ -392,7 +392,6 @@ private fun ThanksCard(
         item(
             name = "酸奶",
             coolapk = "Stracha酸奶菌",
-            coolapkid = 15225420,
             github = "suqi8",
             qq = 3383787570
         )

@@ -31,7 +31,7 @@ fun AppNavHost() {
     val easing = SpringEasing.stiff()
     val duration = easing.durationMillis.toInt()
     VerifyDialog()
-    PrivacyDialog()
+    // PrivacyDialog removed — no telemetry to consent to; do not block startup
 
     Column {
         SharedTransitionLayout {

@@ -18,7 +18,7 @@
 
 </div>
 
-> **本仓库是 [q2333gh/OShin](https://github.com/q2333gh/OShin) 隐私强化 fork**：已移除友盟 SDK / 广告 / 远程轮播与启动验证，Root 命令白名单化，更新源指向本仓库 Releases。AGPL-3.0 保留；上游要求保留友盟与中国区验证的条款在此 fork **故意不遵守**（见下方开源说明偏差）。包名仍为 `com.suqi8.oshin`，与上游 APK 冲突时需先卸载。
+> **本仓库是 [q2333gh/OShin](https://github.com/q2333gh/OShin) 隐私强化 fork**：已移除友盟 SDK / 广告 / 远程轮播 / SoftUpdate / 启动隐私弹窗与验证，Root 命令白名单化，模块无 `INTERNET`，请从本仓库 Releases 手动安装。AGPL-3.0 保留；上游要求保留友盟与中国区验证的条款在此 fork **故意不遵守**（见下方开源说明偏差）。包名仍为 `com.suqi8.oshin`，与上游 APK 冲突时需先卸载。
 
 ## 截图
 
@@ -313,10 +313,11 @@ cd OShin
 
 - 已 **移除全部友盟 SDK**、广告联盟与相关初始化 / 权限 / ProGuard 规则
 - 已 **取消中国地区启动验证**（`VerifyDialog` 为空操作，不阻塞启动）
-- 「关于」页 **作者致谢保留**；强制 QQ/酷安推广卡、捐赠页与 mikusignal 官网入口已去掉；GitHub 指向本 fork
+- 「关于」页 **作者/贡献者致谢文字保留**；强制 QQ/酷安推广卡、捐赠页、贡献者个人主页深链与远程头像、mikusignal 官网入口已去掉；GitHub 指向本 fork
 - 首页 **今日亮点**、**官方频道**卡片，以及关于页官方频道 / Telegram / QQ 社区页已移除
-- **「检查更新」/ SoftUpdate 已禁用**（不访问 GitHub API、不下载 APK）；请从本仓库 Releases 手动安装
-- 远程推广轮播、静默电池 sysfs 采集、开放 `su`、cpufreq / 改机名 Root 玩具、GitHub PAT 本地存储、MCP 控制面、明文 HTTP 等亦已移除或收紧
+- **「检查更新」/ SoftUpdate 已删除**（无 GitHub API、无 APK 下载、无 PAT、无残留字符串）；请从本仓库 Releases 手动安装
+- **启动隐私授权弹窗已移除**；模块 Manifest **不再声明 `INTERNET`**
+- 远程推广轮播、静默电池 sysfs 采集、开放 `su`、cpufreq / 改机名 Root 玩具、GitHub PAT 本地存储、MCP 控制面、明文 HTTP、Coil 远程图等亦已移除或收紧
 
 其余模块功能默认关闭策略不变。构建与 CI 说明见 [AGENTS.md](./AGENTS.md)。
 

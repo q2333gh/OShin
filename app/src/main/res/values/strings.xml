@@ -63,7 +63,7 @@
     <string name="contribute_translation">参与翻译</string>
     <string name="crowdin_contribute_summary">前往 Github 贡献您的语言翻译</string>
     <string name="go_to_his_homepage">前往他的主页</string>
-    <string name="please_install_cool_apk">请先安装酷安应用</string>
+
     <string name="clock_update_time_title">时钟更新时间</string>
     <string name="clock_update_time_summary">设置时钟更新的频率，单位毫秒，0为不设置更新频率</string>
     <string name="show_years_title">显示年份</string>
@@ -180,14 +180,7 @@
     <string name="enable_pubg_ai">开启和平精英AI大神辅助</string>
     <string name="auto_start_max_limit">自启动最大数量</string>
     <string name="auto_start_default_hint">默认5为不更改</string>
-    <string name="privacy_title">隐私授权提示</string>
-<string name="privacy_content">
-本隐私强化 fork（q2333gh/OShin）不会向友盟或其他第三方分析 SDK 上报数据。
 
-模块功能默认关闭；更新检查默认关闭，开启后仅请求 GitHub Releases（q2333gh/OShin）。
-
-Root 命令仅允许白名单操作。关于页保留原作者致谢信息。
-</string>
     <string name="split_screen_multi_window">分屏与小窗</string>
     <string name="remove_all_small_window_restrictions">移除全部开启小窗限制</string>
     <string name="force_multi_window_mode">强制启动多窗口模式</string>
@@ -331,8 +324,7 @@ Root 命令仅允许白名单操作。关于页保留原作者致谢信息。
     <string name="battery_status">电池状态</string>
     <string name="load_battery_details_opt_in">点此加载电池详细信息（需 Root，仅本地读取）</string>
     <string name="loading">加载中…</string>
-    <string name="auto_check_update">启动时自动检查更新</string>
-    <string name="auto_check_update_summary">默认关闭；开启后从 q2333gh/OShin Releases 检查</string>
+
     <string name="info_region">地区</string>
     <string name="info_android">Android</string>
     <string name="info_system">系统</string>
@@ -423,9 +415,7 @@ Root 命令仅允许白名单操作。关于页保留原作者致谢信息。
     <string name="section_title_highlights">今日亮点</string>
     <string name="section_subtitle_highlights">为你推荐的实用功能</string>
     <string name="official_channel_subtitle">加入我们的社区</string>
-    <string name="check_update">检测更新</string>
-    <string name="update_disabled_message">应用内检查更新已禁用（隐私强化版）；请从 GitHub Releases 手动获取。</string>
-    <string name="community_page_removed">官方频道 / 社区推广入口已移除。</string>
+
     <string name="add_more_desktop_layouts">添加更多桌面布局</string>
     <string name="add_more_desktop_layouts_desc">开启后将增加 2x2 至 20x20 的所有布局</string>
     <string name="custom_blur_corner">自定义模糊圆角</string>
@@ -436,50 +426,9 @@ Root 命令仅允许白名单操作。关于页保留原作者致谢信息。
     <string name="bypass_v1_signature_errors_summary">（实验性）尝试在 V1 签名验证失败（错误码-103）时伪造一个签名以继续安装。</string>
     <string name="allow_mismatched_split_apk_signatures_title">允许 Split APK 签名不一致</string>
     <string name="allow_mismatched_split_apk_signatures_summary">允许安装具有不同签名的 Split APK (APKS)。</string>
-    <string name="update_page_github_token_desc">GitHub Token</string>
-    <string name="update_page_tab_release">Release</string>
-    <string name="update_page_tab_ci">CI Build</string>
-    <string name="update_page_software_version">软件版本</string>
-    <string name="update_page_current_version" formatted="false">v%1$s(%2$s)</string>
-    <string name="update_page_show_history">查看更多更新说明 &gt;</string>
-    <string name="update_page_hide_history">收起更新说明 ↑</string>
-    <string name="update_page_release_size" formatted="false">%1$s | %2$.2f MB</string>
-    <string name="update_page_published_at">发布于 %1$s</string>
-    <string name="update_page_time_ago_wrapper">(%1$s)</string>
-    <string name="update_page_download_complete">下载完成，开始安装...</string>
-    <string name="update_page_download_failed">下载失败: %1$s</string>
-    <string name="update_page_download_and_install">下载并安装</string>
-    <string name="update_page_downloading">正在下载...</string>
-    <string name="update_page_downloading_progress">正在下载... %1$d%%</string>
-    <string name="update_page_card_title_release">OShin Release</string>
-    <string name="update_page_card_title_ci">OShin CI Build</string>
-    <string name="update_page_status_checking">正在检测更新</string>
-    <string name="update_page_status_new_version">发现新版本</string>
-    <string name="update_page_status_latest">已是最新版本</string>
-    <string name="token_dialog_title">GitHub Token</string>
-    <string name="token_dialog_summary">请在此处粘贴你的 GitHub Personal Access Token (PAT)。此 Token 将仅用于提高 API 请求速率限制，无需任何特殊权限。它将存储在此设备的本地。</string>
-    <string name="token_dialog_label">Personal Access Token</string>
-    <string name="token_dialog_clear">清除</string>
-    <string name="install_error_root_unknown">未知的 Root 操作错误</string>
-    <string name="install_error_root_output">Root 操作失败: %1$s</string>
-    <string name="install_error_root_no_output">Root 操作失败 (无输出)</string>
-    <string name="install_error_root_exception">Root 操作执行异常: %1$s</string>
-    <string name="install_error_fallback">无法启动安装程序: %1$s</string>
+
     <string name="time_ago_just_now">刚刚</string>
-    <string name="view_model_error_fetch_failed">获取 Release 失败，请检查网络连接</string>
-    <string name="view_model_error_api_limit">API速率限制。请尝试添加GitHub Token。</string>
-    <string name="view_model_error_not_found">未找到Release信息。</string>
-    <string name="view_model_error_fetch_failed_code">获取失败 (代码: %d)</string>
-    <string name="view_model_error_download_exception">下载失败: %1$s</string>
-    <string name="view_model_error_download_failed_code">下载失败: %d</string>
-    <string name="view_model_error_timeout">请求超时，请检查网络</string>
-    <string name="view_model_error_unknown_host">无法连接到服务器</string>
-    <string name="view_model_error_network">网络错误: %1$s</string>
-    <string name="view_model_error_general">发生错误: %1$s</string>
-    <string name="view_model_error_unknown">未知错误</string>
-    <string name="update_channel">更新渠道</string>
-    <string name="update_available_dialog_summary">检测到新版本: %1$s，是否前往更新？</string>
-    <string name="update_available_dialog_now">立即更新</string>
+
     <string name="status_module_error_inactive">未在LSPosed中激活</string>
     <string name="status_root_error_denied">授权失败</string>
     <string name="status_root_error_unavailable">无法获取Root权限</string>

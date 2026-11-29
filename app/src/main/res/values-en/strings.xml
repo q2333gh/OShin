@@ -63,7 +63,7 @@
     <string name="contribute_translation">Contribute Translation</string>
     <string name="crowdin_contribute_summary">Contribute your language translation on Github</string>
     <string name="go_to_his_homepage">Go to his homepage</string>
-    <string name="please_install_cool_apk">Please install Coolapk first</string>
+
     <string name="clock_update_time_title">Clock Update Frequency</string>
     <string name="clock_update_time_summary">Set the clock update frequency in milliseconds, 0 means no change</string>
     <string name="show_years_title">Show Year</string>
@@ -180,14 +180,7 @@
     <string name="enable_pubg_ai">Enable PUBG AI Assist</string>
     <string name="auto_start_max_limit">Max Auto-Start Apps</string>
     <string name="auto_start_default_hint">Default is 5 (no change)</string>
-    <string name="privacy_title">Privacy Authorization Notice</string>
-<string name="privacy_content">
-This privacy-hardened fork (q2333gh/OShin) does not phone home to Umeng or other third-party analytics SDKs.
 
-Module features stay default-off. Update checks are default-off and only query GitHub Releases for q2333gh/OShin when enabled.
-
-Root commands are whitelisted only. Author attribution remains on the About page.
-</string>
     <string name="split_screen_multi_window">Split-screen &amp; Floating Window</string>
     <string name="remove_all_small_window_restrictions">Remove All Floating Window Restrictions</string>
     <string name="force_multi_window_mode">Force Multi-Window Mode</string>

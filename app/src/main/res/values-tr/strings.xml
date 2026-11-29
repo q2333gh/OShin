@@ -63,7 +63,7 @@
     <string name="contribute_translation">Çeviriye Katkıda Bulun</string>
     <string name="crowdin_contribute_summary">Github üzerinden kendi dilinize çeviri yaparak katkıda bulunun</string>
     <string name="go_to_his_homepage">Ana sayfasına git</string>
-    <string name="please_install_cool_apk">Lütfen önce Coolapk yükleyin</string>
+
     <string name="clock_update_time_title">Saat Güncelleme Sıklığı</string>
     <string name="clock_update_time_summary">Saat güncelleme sıklığını milisaniye cinsinden ayarlayın, 0 değişiklik yok demektir</string>
     <string name="show_years_title">Yılı Göster</string>
@@ -179,17 +179,7 @@
     <string name="enable_pubg_ai">PUBG AI Asistanını Etkinleştir</string>
     <string name="auto_start_max_limit">Maks. Otomatik Başlayan Uygulama</string>
     <string name="auto_start_default_hint">Varsayılan 5 (değişiklik yok)</string>
-    <string name="privacy_title">Gizlilik Yetkilendirme Bildirimi</string>
-    <string name="privacy_content">
-Uygulamanın normal çalışmasını ve hizmet kalitesini sağlamak için, veri istatistikleri ve analizi amacıyla bazı cihaz bilgilerinizi toplamamız gerekmektedir. Bunlar:\n
-- Cihaz tanımlayıcıları (Android ID gibi)\n
-- Uygulama sürümü ve çalışma durumu\n
-- Cihaz modeli ve sistem sürümü\n
-- LSPosed sürümü\n
-- Magisk/KernelSU sürümü, vb.\n
-- Ağ türü ve operatör bilgileri\n\n
-Tüm veriler şifrelenecek ve kişisel kimlikle ilişkilendirilmeyecektir. Veriler yalnızca ürün özelliği optimizasyonu için kullanılır ve üçüncü taraflarla paylaşılmaz.
-</string>
+
     <string name="split_screen_multi_window">Bölünmüş Ekran &amp; Yüzen Pencere</string>
     <string name="remove_all_small_window_restrictions">Tüm Yüzen Pencere Kısıtlamalarını Kaldır</string>
     <string name="force_multi_window_mode">Çoklu Pencere Modunu Zorla</string>

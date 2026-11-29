@@ -63,7 +63,7 @@
     <string name="contribute_translation">Помочь с переводом</string>
     <string name="crowdin_contribute_summary">Внесите свой вклад в перевод на Github</string>
     <string name="go_to_his_homepage">Перейти на его домашнюю страницу</string>
-    <string name="please_install_cool_apk">Пожалуйста, сначала установите Coolapk</string>
+
     <string name="clock_update_time_title">Частота обновления часов</string>
     <string name="clock_update_time_summary">Установить частоту обновления часов в миллисекундах, 0 — не изменять</string>
     <string name="show_years_title">Показывать год</string>
@@ -179,17 +179,7 @@
     <string name="enable_pubg_ai">Включить ИИ-помощник PUBG</string>
     <string name="auto_start_max_limit">Максимальное количество автозапусков</string>
     <string name="auto_start_default_hint">По умолчанию 5 (без изменений)</string>
-    <string name="privacy_title">Уведомление о конфиденциальности</string>
-    <string name="privacy_content">
-Для обеспечения нормальной работы приложения и качества услуг нам необходимо собирать некоторую информацию о вашем устройстве для статистики и анализа, в том числе:\n
-- Идентификаторы устройства (например, Android ID)\n
-- Версия приложения и статус работы\n
-- Модель устройства и версия системы\n
-- Версия LSPosed\n
-- Версия Magisk/KernelSU и т.д.\n
-- Тип сети и информация об операторе\n\n
-Все данные шифруются и не связываются с личной информацией. Данные используются только для оптимизации функций продукта и не передаются третьим лицам.
-</string>
+
     <string name="split_screen_multi_window">Разделение экрана и плавающие окна</string>
     <string name="remove_all_small_window_restrictions">Снять все ограничения на открытие плавающих окон</string>
     <string name="force_multi_window_mode">Принудительно запустить многооконный режим</string>

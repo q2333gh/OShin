@@ -10,17 +10,20 @@ Goals of this fork:
 - No remote promo carousel (`lunbo.json` / Gitee fetch removed)
 - No home **今日亮点** feature carousel / Official channel promo surfaces
 - No China-region launch verification gate
+- No one-time **PrivacyDialog** startup gate (nothing left to consent to)
 - No silent root sysfs harvesting on home load (battery details are opt-in)
 - Root shell access only via an explicit command whitelist (no cpufreq / device-name write toys)
-- **In-app SoftUpdate /「检查更新」fully disabled** (no GitHub API checks, no APK download, no PAT)
+- **In-app SoftUpdate /「检查更新」fully removed** (no GitHub API, no APK download, no PAT UX, dead strings purged)
 - No local MCP / `ServerSocket` control plane in this fork
+- **No `INTERNET` / `ACCESS_NETWORK_STATE`** on the module app; no Coil/OkHttp remote image stack
+- Contributor / author thanks kept as **plain attribution text** (no CoolApk / GitHub / QQ deep-links or remote avatars)
 - Module hooks / features remain available but stay **default-off** (unchanged upstream policy)
 
 Package name remains `com.suqi8.oshin` (same as upstream) — uninstalling the upstream APK may be required before installing this fork.
 
 ## Root / agent policy
 
-- Do **not** reintroduce Umeng, ad SDKs, remote carousel feeds, Official channel / Telegram / QQ promo UI, open-ended `su -c <arbitrary string>`, MCP listeners, GitHub token paste UX, or working SoftUpdate network checks.
+- Do **not** reintroduce Umeng, ad SDKs, remote carousel feeds, Official channel / Telegram / QQ promo UI, open-ended `su -c <arbitrary string>`, MCP listeners, GitHub token paste UX, SoftUpdate, PrivacyDialog gates, remote avatars, or `INTERNET` solely for promo/update/avatar.
 - Prefer PackageInstaller / system installer over root `pm install`.
 - Keep new module features default-off.
 - Prefer English or clear Chinese commit messages.
@@ -32,25 +35,26 @@ Package name remains `com.suqi8.oshin` (same as upstream) — uninstalling the u
 | Area | Change |
 |------|--------|
 | Umeng SDK | Dependencies + `UMConfigure` / `UMUnionSdk` / ads UI removed |
-| `PrivacyDialog` | Consent UI kept; telemetry claims rewritten; no LSPosed/`su` harvest |
+| `PrivacyDialog` | **Removed entirely** (no blocking startup dialog) |
 | `VerifyDialog` | Neutralized (no blocking start) |
 | Home carousel / ads | Gitee `lunbo.json` + Umeng native banner removed; dead carousel strings dropped |
 | **今日亮点** | Home `TodayHighlightsSection` + `randomFeatures` generation removed |
 | **Official channel** | Home card + About entry + `about_group` Telegram/QQ page/route removed |
 | About promo | Forced QQ/CoolApk community card, donate + mikusignal website links removed; GitHub links → `q2333gh/OShin`; author thanks kept |
-| Softupdate / 检查更新 | UI entry + settings + nav route + entire `softupdate/` package removed; `REQUEST_INSTALL_PACKAGES` dropped; launch clears legacy `github_pat` and forces `auto_check_update=false` |
+| Contributor cards | CoolApk / GitHub / QQ **clickable deep-links + QQ remote avatars removed**; names / CoolApk@ / Github@ / QQ@ text kept |
+| Softupdate / 检查更新 | UI + settings + nav + `softupdate/` package + dead strings + `REQUEST_INSTALL_PACKAGES` removed; launch scrubs legacy `github_pat` / `auto_check_update` / `privacy` prefs |
 | mikusignal docs | Status-bar clock format `UrlAction` to mikusignal.top removed |
 | MCP | Not present in this fork (README claims scrubbed) |
 | `executeCommand` | `AllowedRootCommand` whitelist; cpufreq + `SetDeviceName` entries removed with UI |
-| Manifest | Dropped `READ_PHONE_STATE`, `ACCESS_WIFI_STATE`, Umeng deep-links, unused `KILL_BACKGROUND_PROCESSES` / `DETECT_SCREEN_CAPTURE` / `READ_MEDIA_VIDEO` / `READ_MEDIA_AUDIO` / `REQUEST_INSTALL_PACKAGES`; cleartext traffic disabled |
-| Network | `network_security_config` cleartext denied |
+| Manifest | Dropped `INTERNET`, `ACCESS_NETWORK_STATE`, `READ_PHONE_STATE`, `ACCESS_WIFI_STATE`, Umeng deep-links, unused media/kill/capture/install perms; cleartext traffic disabled |
+| Network / images | Coil network + OkHttp deps removed; markdown no longer uses Coil remote transformer |
+| Network security | `network_security_config` cleartext denied |
 
-## Remaining optional junk / risks (not product promo)
+## Remaining network / privacy surface
 
-- Contributor cards may still open personal CoolApk / GitHub / QQ profile links (attribution, not forced community).
-- `INTERNET` retained (e.g. optional avatar loads); no in-app release checker remains.
-- Privacy consent dialog still shown once (local prefs only).
-- Unused SoftUpdate-related string resources may still exist in `strings.xml` (dead strings only).
+- **Module app process:** no `INTERNET`. About page still offers **user-initiated** browser opens to this fork’s GitHub / translation tree, and open-source **reference** license URLs (AGPL attribution). Those use the system browser via `ACTION_VIEW`, not in-app networking.
+- **Xposed hooks:** any hook that touches HTTP runs inside the **target app process** and relies on that app’s permissions (e.g. `com.oplus.ota`). The module APK does not need `INTERNET` for hooks. Features stay **default-off**.
+- Local prefs / root whitelist / package queries remain for module configuration (no phone-home).
 
 ## Build locally
 
