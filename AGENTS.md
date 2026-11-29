@@ -10,15 +10,16 @@ Goals of this fork:
 - No remote promo carousel (`lunbo.json` / Gitee fetch removed)
 - No China-region launch verification gate
 - No silent root sysfs harvesting on home load (battery details are opt-in)
-- Root shell access only via an explicit command whitelist
-- Soft-update points at `q2333gh/OShin` Releases; auto-check defaults **OFF**
+- Root shell access only via an explicit command whitelist (no cpufreq / device-name write toys)
+- Soft-update points at `q2333gh/OShin` Releases; auto-check defaults **OFF**; no GitHub PAT stored in prefs
+- No local MCP / `ServerSocket` control plane in this fork
 - Module hooks / features remain available but stay **default-off** (unchanged upstream policy)
 
 Package name remains `com.suqi8.oshin` (same as upstream) — uninstalling the upstream APK may be required before installing this fork.
 
 ## Root / agent policy
 
-- Do **not** reintroduce Umeng, ad SDKs, remote carousel feeds, or open-ended `su -c <arbitrary string>`.
+- Do **not** reintroduce Umeng, ad SDKs, remote carousel feeds, open-ended `su -c <arbitrary string>`, MCP listeners, or GitHub token paste UX.
 - Prefer PackageInstaller / system installer over root `pm install`.
 - Keep new module features default-off.
 - Prefer English or clear Chinese commit messages.
@@ -30,13 +31,15 @@ Package name remains `com.suqi8.oshin` (same as upstream) — uninstalling the u
 | Area | Change |
 |------|--------|
 | Umeng SDK | Dependencies + `UMConfigure` / `UMUnionSdk` / ads UI removed |
-| `PrivacyDialog` | Consent UI kept; telemetry + LSPosed version `su` harvest removed |
+| `PrivacyDialog` | Consent UI kept; telemetry claims rewritten; no LSPosed/`su` harvest |
 | `VerifyDialog` | Neutralized (no blocking start) |
-| Home carousel / ads | Gitee `lunbo.json` + Umeng native banner removed |
-| `executeCommand` | Replaced with `AllowedRootCommand` whitelist |
-| Auto update check | Pref `auto_check_update` default `false` |
-| Manifest | `READ_PHONE_STATE`, `ACCESS_WIFI_STATE`, Umeng deep-link schemes removed |
-| Softupdate repos | `suqi8/*` → `q2333gh/OShin` |
+| Home carousel / ads | Gitee `lunbo.json` + Umeng native banner removed; dead carousel strings dropped |
+| About promo | Forced QQ/CoolApk community card, donate + mikusignal website links removed; GitHub links → `q2333gh/OShin`; author thanks kept |
+| Softupdate | Repos → `q2333gh/OShin`; auto-check default OFF; GitHub PAT storage UX removed (legacy `github_pat` cleared on launch) |
+| MCP | Not present in this fork (README claims scrubbed) |
+| `executeCommand` | `AllowedRootCommand` whitelist; cpufreq + `SetDeviceName` entries removed with UI |
+| Manifest | Dropped `READ_PHONE_STATE`, `ACCESS_WIFI_STATE`, Umeng deep-links, unused `KILL_BACKGROUND_PROCESSES` / `DETECT_SCREEN_CAPTURE` / `READ_MEDIA_VIDEO` / `READ_MEDIA_AUDIO`; cleartext traffic disabled |
+| Network | `network_security_config` cleartext denied |
 
 ## Build locally
 

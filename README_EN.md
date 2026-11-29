@@ -8,7 +8,7 @@
 
 Status bar, control center, launcher, lock screen and the system framework: 70+ system apps and 2000+ options, all off by default until you turn them on.
 
-[简体中文](./README.md) | **English** | [Documentation](https://oshin.mikusignal.top/)
+[简体中文](./README.md) | **English** | [AGENTS.md](./AGENTS.md)
 
 <a href="https://github.com/suqi8/OShin/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/suqi8/OShin?style=flat-square&label=release&color=2f6feb"></a>
 <a href="https://github.com/suqi8/OShin/releases"><img alt="GitHub downloads" src="https://img.shields.io/github/downloads/suqi8/OShin/total?style=flat-square&label=GitHub%20downloads&color=2f6feb"></a>
@@ -173,7 +173,7 @@ Besides changing the system, OShin is a full app in its own right.
 
 - **Quick settings tiles**: show refresh rate, enable 5G, global mute, Google Mobile Services, high brightness mode and convert to floating window. Add them to the control center to use them.
 - **JS script slots**: decide with JavaScript what is displayed in certain places. There are nine slots today: hardware indicator text, carrier text, status bar clock, status bar battery text, control center date, lock screen signature, swipe-to-unlock hint, screen-off random text and system toast text. Scripts can be shared as an import code or QR code, a script that fails or times out is disabled automatically, and the script center can stop all scripts at once.
-- **Local MCP server**: lets your own AI client query and change settings and read module logs. It is off by default. Once enabled it listens only on `127.0.0.1:8765`; a computer connects through `adb forward`, every request needs the access token, and it is read-only until you turn on "Allow changing settings".
+- **Local MCP server**: **Removed in this privacy fork** (upstream exposed `127.0.0.1:8765`; not shipped here to avoid local-network attack surface).
 
 ## Supported apps
 
@@ -219,8 +219,8 @@ The first launch walks you through a short setup that checks your environment an
 
 | Channel | Where to get it | Notes |
 | --- | --- | --- |
-| Stable | [GitHub Releases](https://github.com/suqi8/OShin/releases), or search for "OShin" in the LSPosed manager repository | Released in stages with a full changelog |
-| Preview | [OShin-Builds](https://github.com/suqi8/OShin-Builds/releases), or the [Telegram build channel](https://t.me/OPatchC) | Built automatically from every commit: newest features, and possibly new problems |
+| Stable / CI Debug | [q2333gh/OShin Releases](https://github.com/q2333gh/OShin/releases) | Hardened Debug APK CI for this fork; in-app update check defaults OFF and only targets this repo |
+| Upstream stable | [suqi8/OShin Releases](https://github.com/suqi8/OShin/releases) | Upstream periodic releases (includes Umeng etc.; not this fork) |
 
 You can check for updates from the About page in the app. If a package from another channel refuses to install over the existing one, the signatures differ: export your configuration first, then uninstall and reinstall.
 
@@ -249,10 +249,8 @@ Liquid Glass, Immersive Light, the colourful Fluid Cloud glow, and heads-up anim
 
 ## Feedback and community
 
-- Bugs and requests: [GitHub Issues](https://github.com/suqi8/OShin/issues/new/choose), with templates for crashes, broken features, regressions and feature requests. Please [search existing issues](https://github.com/suqi8/OShin/issues?q=is%3Aissue) first, and attach the archive exported from module logs: it speeds things up a lot.
-- Telegram: [Channel](https://t.me/OPatchA) · [Chat](https://t.me/OPatchB) · [Builds](https://t.me/OPatchC)
-- QQ group: [740266099](http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=dbP78P2qCYuR2RxGtwmwCrlMCsh2MB2N&authKey=uTkJAGf0gg7%2Fx%2B3OBPrf%2F%2FnyZY2ntPNvnz6%2BTUo%2BHa0Pe%2F%2FqtXvK%2BSJ3%2B4PS0zbO&noverify=0&group_code=740266099)
-- Documentation: [oshin.mikusignal.top](https://oshin.mikusignal.top/)
+- Fork issues: [q2333gh/OShin Issues](https://github.com/q2333gh/OShin/issues)
+- Upstream community (optional): [Telegram](https://t.me/OPatchA)
 
 ## Source code notice
 
@@ -309,11 +307,16 @@ Main stack: Kotlin, Jetpack Compose, [YukiHookAPI](https://github.com/HighCapabl
 
 This project is open source under [AGPL-3.0](./LICENSE) and contributions are welcome.
 
-However, when modifying or redistributing this application, please **do not change** the following:
+Upstream asked redistributors not to alter About credits, Umeng SDK, or China-region launch verification.
 
-- "About" → **Credits** and **Author Information**
-- "About" → **Extra Notes**
-- **China Region Startup Verification** module
+**Intentional deviations in this privacy-hardened fork:**
+
+- **Umeng / ad SDKs** fully removed (init, permissions, ProGuard keeps)
+- **China-region launch verification** neutralized (`VerifyDialog` is a no-op)
+- **Author attribution / thanks** kept on About; forced QQ/CoolApk promo card, donate page, and mikusignal website entry removed; GitHub points at `q2333gh/OShin`
+- Remote promo carousel, silent battery sysfs harvest, open-ended `su`, cpufreq / device-name root toys, GitHub PAT storage, MCP control plane, and cleartext HTTP removed or tightened
+
+Module features remain default-off. Build / CI notes: [AGENTS.md](./AGENTS.md).
 
 ## Credits
 

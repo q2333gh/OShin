@@ -8,7 +8,7 @@
 
 状态栏、控制中心、桌面、锁屏到系统框架，70 多个系统应用、2000 多个可调选项，全部默认关闭、按需开启。
 
-**简体中文** | [English](./README_EN.md) | [在线文档](https://oshin.mikusignal.top/)
+**简体中文** | [English](./README_EN.md) | [AGENTS.md](./AGENTS.md)
 
 <a href="https://github.com/suqi8/OShin/releases"><img alt="最新版本" src="https://img.shields.io/github/v/release/suqi8/OShin?style=flat-square&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2f6feb"></a>
 <a href="https://github.com/suqi8/OShin/releases"><img alt="GitHub 下载量" src="https://img.shields.io/github/downloads/suqi8/OShin/total?style=flat-square&label=GitHub%20%E4%B8%8B%E8%BD%BD&color=2f6feb"></a>
@@ -173,7 +173,7 @@ OShin（原名 OPatch）按「应用 → 页面 → 选项」组织功能：在�
 
 - **快捷开关磁贴**：显示刷新频率、启用 5G、全局静音、Google 移动服务、强光模式、转为浮窗，添加到控制中心即可使用。
 - **JS 脚本槽位**：在指定位置用 JavaScript 决定显示什么内容，目前有硬件指示器文本、运营商文本、状态栏时钟、状态栏电量文字、控制中心日期、锁屏签名、上滑解锁提示、息屏随机文本、系统提示文字九个槽位。脚本可以用导入码或二维码分享，出错或超时的脚本会被自动停用，脚本中心里可以一键停用全部脚本。
-- **本机 MCP 服务**：让你自己的 AI 客户端查询、修改功能设置并读取模块日志。默认关闭；开启后默认只监听本机 `127.0.0.1:8765`，电脑端经 `adb forward` 连接，所有请求都要带访问令牌，且默认只读，需要另行打开「允许修改配置」才能改设置。
+- **本机 MCP 服务**：本隐私强化 fork **已移除**（上游曾提供 `127.0.0.1:8765` 控制面；此处不再内置，避免本地网络攻击面）。
 
 ## 支持的应用
 
@@ -219,8 +219,8 @@ OShin（原名 OPatch）按「应用 → 页面 → 选项」组织功能：在�
 
 | 渠道 | 获取方式 | 说明 |
 | --- | --- | --- |
-| 正式版 | [GitHub Releases](https://github.com/suqi8/OShin/releases)，或在 LSPosed 管理器的仓库里搜索「OShin」 | 阶段性发布，附完整更新日志 |
-| 预览版 | [OShin-Builds](https://github.com/suqi8/OShin-Builds/releases)，或 [Telegram 构建频道](https://t.me/OPatchC) | 每次提交自动构建，功能最新，也可能带来新问题 |
+| 正式 / CI Debug | [q2333gh/OShin Releases](https://github.com/q2333gh/OShin/releases) | 本 fork 的 Hardened Debug APK CI；应用内更新默认关闭，源仅指向本仓库 |
+| 上游正式版 | [suqi8/OShin Releases](https://github.com/suqi8/OShin/releases) | 上游阶段性发布（含友盟等，非本 fork） |
 
 应用内「关于」页可以检测更新。不同渠道的安装包如果无法覆盖安装，说明签名不同，请先导出配置，再卸载重装。
 
@@ -249,10 +249,8 @@ OShin（原名 OPatch）按「应用 → 页面 → 选项」组织功能：在�
 
 ## 反馈与社区
 
-- 问题与建议：[GitHub Issues](https://github.com/suqi8/OShin/issues/new/choose)（崩溃、功能失效、回归、新功能请求分别有模板），提交前建议先[搜索已有 Issue](https://github.com/suqi8/OShin/issues?q=is%3Aissue)。反馈时附上模块日志导出的压缩包，能明显加快定位。
-- Telegram：[官方频道](https://t.me/OPatchA) · [交流群组](https://t.me/OPatchB) · [自动构建](https://t.me/OPatchC)
-- QQ 群：[740266099](http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=dbP78P2qCYuR2RxGtwmwCrlMCsh2MB2N&authKey=uTkJAGf0gg7%2Fx%2B3OBPrf%2F%2FnyZY2ntPNvnz6%2BTUo%2BHa0Pe%2F%2FqtXvK%2BSJ3%2B4PS0zbO&noverify=0&group_code=740266099)
-- 文档：[oshin.mikusignal.top](https://oshin.mikusignal.top/)
+- 本 fork 问题与建议：[q2333gh/OShin Issues](https://github.com/q2333gh/OShin/issues)
+- 上游社区（可选）：[Telegram](https://t.me/OPatchA) · [QQ 群 740266099](https://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=dbP78P2qCYuR2RxGtwmwCrlMCsh2MB2N&authKey=uTkJAGf0gg7%2Fx%2B3OBPrf%2F%2FnyZY2ntPNvnz6%2BTUo%2BHa0Pe%2F%2FqtXvK%2BSJ3%2B4PS0zbO&noverify=0&group_code=740266099)
 
 ## 源码说明
 
@@ -315,8 +313,8 @@ cd OShin
 
 - 已 **移除全部友盟 SDK**、广告联盟与相关初始化 / 权限 / ProGuard 规则
 - 已 **取消中国地区启动验证**（`VerifyDialog` 为空操作，不阻塞启动）
-- 「关于」页的 **感谢 / 作者信息 / 题外话** 仍予保留（作者署名要求继续遵守）
-- 远程推广轮播、静默电池 sysfs 采集、开放 `su` 字符串执行等亦已移除或收紧
+- 「关于」页 **作者致谢保留**；强制 QQ/酷安推广卡、捐赠页与 mikusignal 官网入口已去掉；GitHub 指向本 fork
+- 远程推广轮播、静默电池 sysfs 采集、开放 `su`、cpufreq / 改机名 Root 玩具、GitHub PAT 本地存储、MCP 控制面、明文 HTTP 等亦已移除或收紧
 
 其余模块功能默认关闭策略不变。构建与 CI 说明见 [AGENTS.md](./AGENTS.md)。
 
