@@ -18,6 +18,8 @@
 
 </div>
 
+> **本仓库是 [q2333gh/OShin](https://github.com/q2333gh/OShin) 隐私强化 fork**：已移除友盟 SDK / 广告 / 远程轮播与启动验证，Root 命令白名单化，更新源指向本仓库 Releases。AGPL-3.0 保留；上游要求保留友盟与中国区验证的条款在此 fork **故意不遵守**（见下方开源说明偏差）。包名仍为 `com.suqi8.oshin`，与上游 APK 冲突时需先卸载。
+
 ## 截图
 
 <table>
@@ -279,7 +281,7 @@ OShin（原名 OPatch）按「应用 → 页面 → 选项」组织功能：在�
 需要 JDK 21、Android SDK（compileSdk 37）以及 NDK 28.2.13676358 与 CMake。
 
 ```bash
-git clone https://github.com/suqi8/OShin.git
+git clone https://github.com/q2333gh/OShin.git
 cd OShin
 ./gradlew :app:assembleDebug
 ```
@@ -307,12 +309,16 @@ cd OShin
 
 本项目基于 [AGPL-3.0](./LICENSE) 开源，欢迎贡献。
 
-但在您修改或分发此应用时，请 **不要更改** 以下内容：
+上游曾要求分发时不要更改：关于页感谢/作者信息/题外话、友盟 SDK、中国地区启动验证。
 
-- 「关于」页中的 **感谢** 与 **作者信息**
-- 「关于」页中的 **题外话**
-- **友盟 SDK** 相关代码
-- **中国地区启动验证** 模块
+**本隐私强化 fork 的偏差（故意为之）：**
+
+- 已 **移除全部友盟 SDK**、广告联盟与相关初始化 / 权限 / ProGuard 规则
+- 已 **取消中国地区启动验证**（`VerifyDialog` 为空操作，不阻塞启动）
+- 「关于」页的 **感谢 / 作者信息 / 题外话** 仍予保留（作者署名要求继续遵守）
+- 远程推广轮播、静默电池 sysfs 采集、开放 `su` 字符串执行等亦已移除或收紧
+
+其余模块功能默认关闭策略不变。构建与 CI 说明见 [AGENTS.md](./AGENTS.md)。
 
 ## 致谢
 

@@ -43,7 +43,8 @@ e.g. Closes #123. For crash or regression fixes, add the error fingerprint OSH-X
 - [ ] 新功能的页面 `category`、prefs 名、`key`、类型与默认值和 Hook 读取一致，目标包已在 `FeatureRegistry` 和 `OShinHookRegistry` 注册 · New features: `category`, prefs name, `key`, type and default match the Hook side; target packages are registered in `FeatureRegistry` and `OShinHookRegistry`
 - [ ] Hook 落在 `onDraw`、`onLayout`、`onMeasure` 等高频回调时，不重复创建 Bitmap、blur、线程等资源 · No repeated creation of Bitmaps, blurs, threads, etc. in high-frequency callbacks such as `onDraw`, `onLayout`, `onMeasure`
 - [ ] 新文案只加在默认的 `values/strings.xml` · New strings only in the default `values/strings.xml`
-- [ ] 没有改动 README「开源说明」要求保留的内容（关于页的感谢、作者信息与题外话，友盟 SDK，中国地区启动验证）· Didn't alter what the README's Open Source Disclaimer asks to keep (thanks, author info and side note on the About page, the Umeng SDK, the China-region launch verification)
+- [ ] 未破坏本 fork 的隐私策略（不要重新引入友盟/广告/远程轮播/开放 su）· Did not break this fork's privacy policy (do not reintroduce Umeng/ads/remote carousel/open-ended su)
+- [ ] 关于页感谢与作者信息仍保留 · About-page thanks and author attribution kept
 
 ## 截图或录屏（选填）/ Screenshots (optional)
 

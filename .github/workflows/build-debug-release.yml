@@ -1,4 +1,6 @@
-name: Build Debug APK Release
+# Dev pipeline for the privacy-hardened q2333gh/OShin fork.
+# Builds a debug APK (no Umeng / telemetry) and publishes it as a GitHub Release.
+name: Hardened Debug APK Release
 on:
   workflow_dispatch:
   push:
@@ -22,7 +24,7 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: gradle
-      - name: Build debug APK
+      - name: Build hardened debug APK
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -34,10 +36,13 @@ jobs:
           echo "apk=$apk" >> "$GITHUB_OUTPUT"
           ver=$(basename "$apk" .apk)
           echo "tag=ci-$ver-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
-          echo "name=$ver" >> "$GITHUB_OUTPUT"
+          echo "name=hardened-$ver" >> "$GITHUB_OUTPUT"
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: ${{ steps.meta.outputs.name }}
+          body: |
+            Privacy-hardened OShin debug build (Umeng/ads/telemetry stripped).
+            See AGENTS.md for fork policy.
           files: ${{ steps.meta.outputs.apk }}
           generate_release_notes: true
