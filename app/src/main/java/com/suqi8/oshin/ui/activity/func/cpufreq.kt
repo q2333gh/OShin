@@ -30,6 +30,7 @@ import com.suqi8.oshin.ui.activity.components.FunPage
 import com.suqi8.oshin.ui.activity.components.SuperDropdown
 import com.suqi8.oshin.ui.activity.components.addline
 import com.suqi8.oshin.ui.mainscreen.home.ModernSectionTitle
+import com.suqi8.oshin.utils.AllowedRootCommand
 import com.suqi8.oshin.utils.executeCommand
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -150,39 +151,35 @@ fun cpu_freq(
     }
 }
 
+/**
+ * CPU freq root tools gated behind this page (user navigates here intentionally).
+ * All sysfs access goes through AllowedRootCommand whitelist.
+ */
 fun setCpuFrequency(core: Int, frequency: String, isMax: Boolean) {
-    val path = if (isMax) {
-        "/sys/devices/system/cpu/cpu$core/cpufreq/scaling_max_freq"
+    val command = if (isMax) {
+        AllowedRootCommand.WriteCpuMaxFreq(core, frequency)
     } else {
-        "/sys/devices/system/cpu/cpu$core/cpufreq/scaling_min_freq"
+        AllowedRootCommand.WriteCpuMinFreq(core, frequency)
     }
-
-    val command = "echo $frequency > $path"
-
     val result = executeCommand(command)
-    if (result == "0") {
-        Log.e("CPU", "写入失败: $command")
+    if (result.isEmpty() && command.toShellOrNull() == null) {
+        Log.e("CPU", "Rejected invalid CPU freq write: core=$core freq=$frequency")
     } else {
-        Log.d("CPU", "成功写入: $command")
+        Log.d("CPU", "CPU freq write issued: $command")
     }
 }
 
 suspend fun getAllCoresFrequencies(): Map<Int, Triple<List<String>, Int, Int>> =
     coroutineScope {
         val coreCount = withContext(Dispatchers.IO) {
-            executeCommand("ls /sys/devices/system/cpu/ | grep -E 'cpu[0-9]+' | wc -l")
-                .toIntOrNull() ?: 0
+            executeCommand(AllowedRootCommand.CountCpuCores).toIntOrNull() ?: 0
         }
 
         (0 until coreCount).map { i ->
             async(Dispatchers.IO) {
-                val freqPath = "/sys/devices/system/cpu/cpu$i/cpufreq/scaling_available_frequencies"
-                val maxFreqPath = "/sys/devices/system/cpu/cpu$i/cpufreq/scaling_max_freq"
-                val minFreqPath = "/sys/devices/system/cpu/cpu$i/cpufreq/scaling_min_freq"
-
-                val freqResult = executeCommand("cat $freqPath")
-                val maxFreqValue = executeCommand("cat $maxFreqPath").trim()
-                val minFreqValue = executeCommand("cat $minFreqPath").trim()
+                val freqResult = executeCommand(AllowedRootCommand.ReadCpuAvailableFrequencies(i))
+                val maxFreqValue = executeCommand(AllowedRootCommand.ReadCpuMaxFreq(i)).trim()
+                val minFreqValue = executeCommand(AllowedRootCommand.ReadCpuMinFreq(i)).trim()
 
                 if (freqResult.isNotEmpty() && freqResult != "0") {
                     val frequencies = freqResult.split("\\s+".toRegex()).map { it.trim() }

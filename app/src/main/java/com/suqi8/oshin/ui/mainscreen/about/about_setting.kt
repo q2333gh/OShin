@@ -179,6 +179,14 @@ fun about_setting(
                     )
                     addline()
                     FunSwitch(
+                        title = stringResource(R.string.auto_check_update),
+                        summary = stringResource(R.string.auto_check_update_summary),
+                        category = "settings",
+                        key = "auto_check_update",
+                        defValue = false
+                    )
+                    addline()
+                    FunSwitch(
                         title = "Debug",
                         category = "settings",
                         key = "Debug"

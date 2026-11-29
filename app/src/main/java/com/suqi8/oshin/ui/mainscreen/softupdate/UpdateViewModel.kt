@@ -33,8 +33,9 @@ import javax.inject.Inject
 
 private object GitHubConfig {
     const val BASE_URL = "https://api.github.com"
-    const val MAIN_REPO = "suqi8/OShin"
-    const val CI_REPO = "suqi8/OShin-Builds"
+    // Hardened fork: updates come from q2333gh/OShin releases (CI tags included)
+    const val MAIN_REPO = "q2333gh/OShin"
+    const val CI_REPO = "q2333gh/OShin"
     const val MAIN_RELEASES_PER_PAGE = 100
     const val CI_RELEASES_PER_PAGE = 30
     const val CONNECT_TIMEOUT_SECONDS = 30L
@@ -123,8 +124,17 @@ class UpdateViewModel @Inject constructor(
         _updateCheckResult.value = null
     }
 
+    /**
+     * Auto update check. Hardened fork: default OFF (`auto_check_update` prefs, default false).
+     */
     fun autoCheckForUpdate(currentVersion: String) {
         if (hasAutoChecked) return
+        hasAutoChecked = true
+        val autoCheckEnabled = context.prefs("settings").getBoolean("auto_check_update", false)
+        if (!autoCheckEnabled) {
+            logDebug("Auto update check disabled (hardened default OFF)")
+            return
+        }
         viewModelScope.launch {
             val savedChannel = getSavedUpdateChannel()
 
@@ -138,7 +148,6 @@ class UpdateViewModel @Inject constructor(
             if (shouldShowUpdate) {
                 _updateCheckResult.value = latestRelease
             }
-            hasAutoChecked = true
         }
     }
 

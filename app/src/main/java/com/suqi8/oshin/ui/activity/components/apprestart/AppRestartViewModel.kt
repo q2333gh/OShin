@@ -7,6 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.highcapable.yukihookapi.YukiHookAPI
 import com.suqi8.oshin.data.repository.AppInfoProvider
 import com.suqi8.oshin.ui.mainscreen.module.AppUiInfo
+import com.suqi8.oshin.utils.AllowedRootCommand
+import com.suqi8.oshin.utils.executeCommand
 import com.suqi8.oshin.utils.getAutoColor
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -53,16 +55,14 @@ class AppRestartViewModel @Inject constructor(
             packageNames.forEach { packageName ->
                 try {
                     if (packageName == "android") {
-                        val process = Runtime.getRuntime().exec(arrayOf("su", "-c", "reboot"))
-                        process.waitFor()
+                        executeCommand(AllowedRootCommand.Reboot)
+                    } else if (packageName == "com.android.systemui") {
+                        executeCommand(AllowedRootCommand.KillSystemUi)
                     } else {
-                        val command = "pkill -f $packageName"
-                        val process = Runtime.getRuntime().exec(arrayOf("su", "-c", command))
-                        process.waitFor()
+                        executeCommand(AllowedRootCommand.KillPackage(packageName))
                     }
                 } catch (e: Exception) {
                     e.printStackTrace()
-                    // 可以在这里向 UI 暴露一个错误状态
                 }
             }
         }

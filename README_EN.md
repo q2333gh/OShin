@@ -18,6 +18,8 @@ Status bar, control center, launcher, lock screen and the system framework: 70+ 
 
 </div>
 
+> **This repository is the privacy-hardened fork [q2333gh/OShin](https://github.com/q2333gh/OShin)**: Umeng SDK / ads / remote carousel and launch verification removed; root commands whitelisted; updates retargeted to this repo. AGPL-3.0 retained. Upstream's Umeng / China-verify keep requirements are **intentionally not followed** here. Package id remains `com.suqi8.oshin` (uninstall conflict with upstream).
+
 ## Screenshots
 
 <table>
@@ -279,7 +281,7 @@ Liquid Glass, Immersive Light, the colourful Fluid Cloud glow, and heads-up anim
 You need JDK 21, the Android SDK (compileSdk 37), NDK 28.2.13676358 and CMake.
 
 ```bash
-git clone https://github.com/suqi8/OShin.git
+git clone https://github.com/q2333gh/OShin.git
 cd OShin
 ./gradlew :app:assembleDebug
 ```
@@ -311,7 +313,6 @@ However, when modifying or redistributing this application, please **do not chan
 
 - "About" → **Credits** and **Author Information**
 - "About" → **Extra Notes**
-- **Umeng SDK** integration
 - **China Region Startup Verification** module
 
 ## Credits

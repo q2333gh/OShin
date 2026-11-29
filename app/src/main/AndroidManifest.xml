@@ -10,13 +10,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- 访问网络状态权限 -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- 访问 Wi-Fi 状态权限 -->
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Umeng-only ACCESS_WIFI_STATE / READ_PHONE_STATE removed in hardened fork -->
     <!-- 杀后台进程权限 -->
     <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
-    <!-- 读取电话状态权限 -->
-    <uses-permission android:name="android.permission.READ_PHONE_STATE"
-            tools:ignore="SelectedPhotoAccess" />
     <!-- 读取媒体图片权限 -->
     <uses-permission
             android:name="android.permission.READ_MEDIA_IMAGES"
@@ -101,12 +97,6 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="um.67c7dea68f232a05f127781e" />
-            </intent-filter>
         </activity-alias>
         <activity-alias
                 android:name=".XposedHome"
@@ -117,12 +107,6 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="um.67c7dea68f232a05f127781e" />
             </intent-filter>
         </activity-alias>
     </application>
