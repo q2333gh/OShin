@@ -98,6 +98,7 @@ import com.suqi8.oshin.ui.activity.components.SuperArrow
 import com.suqi8.oshin.ui.activity.components.addline
 import com.suqi8.oshin.ui.mainscreen.LocalColorMode
 import com.suqi8.oshin.ui.theme.BgEffectView
+import com.suqi8.oshin.utils.AllowedRootCommand
 import com.suqi8.oshin.utils.executeCommand
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
@@ -316,7 +317,8 @@ fun Main_About(
                                         deviceName.value = deviceNameCache.value
                                         showDeviceNameDialog.value = false
                                         coroutineScope.launch(Dispatchers.IO) {
-                                            executeCommand("settings put global revise_device_name '${deviceName.value}'")
+                                            // Whitelisted + user-confirmed; gated behind dialog OK
+                                            executeCommand(AllowedRootCommand.SetDeviceName(deviceName.value))
                                         }
                                     }
                                 )
