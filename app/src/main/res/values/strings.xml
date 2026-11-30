@@ -320,6 +320,9 @@
     <string name="enter_cpu_core_number">输入 /sys/devices/system/cpu/ 文件夹下 cpu 后的数字以指定源。</string>
     <string name="show_real_battery">显示真实电量</string>
     <string name="show_real_battery_summary">仅在状态栏显示真实电量，其他应用读取的电量不受影响</string>
+    <string name="dual_sim_signal_stack_title">双卡信号堆叠</string>
+    <string name="dual_sim_signal_stack_enable">启用双卡信号纵向堆叠</string>
+    <string name="dual_sim_signal_stack_summary">将状态栏双卡信号图标改为纵向堆叠（默认关闭；需重启 SystemUI）</string>
     <string name="real_battery_level">真实电量</string>
     <string name="battery_status">电池状态</string>
     <string name="load_battery_details_opt_in">点此加载电池详细信息（需 Root，仅本地读取）</string>

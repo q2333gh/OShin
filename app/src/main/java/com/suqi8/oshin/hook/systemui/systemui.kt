@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
 import com.suqi8.oshin.hook.systemui.StatusBar.BatteryBar
 import com.suqi8.oshin.hook.systemui.StatusBar.Clock
+import com.suqi8.oshin.hook.systemui.StatusBar.DualSimSignalStack
 import com.suqi8.oshin.hook.systemui.StatusBar.Fragment
 import com.suqi8.oshin.hook.systemui.StatusBar.HardwareIndicator
 import com.suqi8.oshin.hook.systemui.StatusBar.Notification
@@ -23,6 +24,7 @@ class systemui: YukiBaseHooker() {
         loadApp(hooker = allday_screenoff())
         loadApp(hooker = BatteryBar())
         loadApp(hooker = Wifi())
+        loadApp(hooker = DualSimSignalStack())
         loadApp(hooker = BigMediaArt())
         loadApp(hooker = DisableDataTransferAuth())
         loadApp(hooker = UsbDefaultFileTransfer())

@@ -29,6 +29,7 @@ import com.suqi8.oshin.features.securitypermission.securitypermission
 import com.suqi8.oshin.features.settings.settings
 import com.suqi8.oshin.features.speechassist.speechassist
 import com.suqi8.oshin.features.systemui.ControlCenter
+import com.suqi8.oshin.features.systemui.DualSimSignal
 import com.suqi8.oshin.features.systemui.HardwareIndicator
 import com.suqi8.oshin.features.systemui.StatusBar
 import com.suqi8.oshin.features.systemui.StatusBarClock
@@ -93,6 +94,7 @@ object FeatureRegistry {
         "systemui\\notification" to notification.definition,
         "systemui\\status_bar\\status_bar_clock" to StatusBarClock.definition,
         "systemui\\status_bar\\status_bar_wifi" to StatusBarWifi.definition,
+        "systemui\\status_bar\\dual_sim_signal" to DualSimSignal.definition,
         "systemui\\status_bar" to StatusBar.definition,
 
         "incallui" to incallui.definition,

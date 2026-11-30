@@ -18,6 +18,7 @@ Goals of this fork:
 - **No `INTERNET` / `ACCESS_NETWORK_STATE`** on the module app; no Coil/OkHttp remote image stack
 - Contributor / author thanks kept as **plain attribution text** (no CoolApk / GitHub / QQ deep-links or remote avatars)
 - Module hooks / features remain available but stay **default-off** (unchanged upstream policy)
+- **Dual SIM signal stack** (`enable_dual_sim_signal_stack`, default off): minimal first-principles hook that vertically stacks status-bar mobile/signal/sim icons when a dual-SIM container is found. Public upstream source lacked the closed dual-signal implementation; this fork adds a small default-off stand-in.
 
 Package name remains `com.suqi8.oshin` (same as upstream) — uninstalling the upstream APK may be required before installing this fork.
 

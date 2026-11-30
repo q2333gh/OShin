@@ -30,6 +30,10 @@ object StatusBar {
                     Action(
                         title = StringResource(id = R.string.status_bar_layout),
                         route = "systemui\\status_bar\\StatusBarLayout"
+                    ),
+                    Action(
+                        title = StringResource(id = R.string.dual_sim_signal_stack_title),
+                        route = "systemui\\status_bar\\dual_sim_signal"
                     )
                 )
             ),

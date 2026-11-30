@@ -320,6 +320,9 @@
     <string name="enter_cpu_core_number">Enter the number after cpu in /sys/devices/system/cpu/ folder to specify the source.</string>
     <string name="show_real_battery">Show Real Battery Level</string>
     <string name="show_real_battery_summary">Only shows the real battery level in the status bar; battery level read by other apps is not affected.</string>
+    <string name="dual_sim_signal_stack_title">Dual SIM Signal Stack</string>
+    <string name="dual_sim_signal_stack_enable">Enable dual SIM signal stacking</string>
+    <string name="dual_sim_signal_stack_summary">Stack dual-SIM signal icons vertically in the status bar (default off; restart SystemUI)</string>
     <string name="bypass_same_account_unlock_safety_check">Bypass Same Account Unlock Safety Check</string>
     <string name="bypass_same_account_unlock_safety_check_summary">Remove root/insecure state check to enable "Unlock this device with a phone on the same account".</string>
     <string name="status_bar_layout">Status Bar Layout</string>
